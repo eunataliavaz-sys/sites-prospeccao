@@ -220,8 +220,12 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
 .ft a:hover{color:var(--y)}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.8rem}
 
-.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+.wa{isolation:isolate;position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
 .wa:hover{transform:scale(1.08)}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:pulse 2.4s ease-out infinite}
+.wa::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wa::before,.wa::after{animation:none;display:none}}
 .wa svg{width:32px;height:32px;color:#fff}
 
 @media (max-width:1020px){
