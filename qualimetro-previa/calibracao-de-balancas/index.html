@@ -57,6 +57,14 @@ header.solid{background:rgba(20,22,25,.96);backdrop-filter:blur(8px);box-shadow:
 .menu{display:flex;gap:26px;list-style:none}
 .menu a{color:#d9dde2;text-decoration:none;font-size:.92rem;font-weight:500}
 .menu a:hover{color:var(--y)}
+.menu li.dd{position:relative;padding:28px 0;margin:-28px 0}
+.menu li.dd>a::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.menu .sub{display:none;position:absolute;top:100%;left:-18px;list-style:none;background:var(--ink);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--y);border-radius:0 0 12px 12px;padding:10px;min-width:270px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.menu li.dd:hover .sub,.menu li.dd:focus-within .sub{display:block}
+.menu .sub a{display:block;padding:9px 12px;border-radius:8px;font-size:.9rem}
+.menu .sub a:hover{background:var(--ink2)}
+.menu .sub .all a{color:var(--y);font-weight:600;border-top:1px solid rgba(255,255,255,.08);border-radius:0;margin-top:4px}
+.menu .cur>a,.menu a.cur{color:var(--y)}
 .nav .btn{padding:11px 18px;font-size:.9rem}
 .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
 .burger svg{width:30px;height:30px}
@@ -239,6 +247,10 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
  .menu{display:none}
  .burger{display:block}
  .menu.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--ink);padding:16px 24px 24px;gap:16px}
+ .menu.open{max-height:calc(100vh - 110px);overflow:auto}
+ .menu li.dd{padding:0;margin:0}
+ .menu .sub{display:block;position:static;border:0;box-shadow:none;background:none;padding:6px 0 0 12px;min-width:0}
+ .menu .sub a{padding:6px 0;color:#aeb5bd}
  .nav .btn{display:none}
  .sobre-grid,.passos-grid,.area-grid,.ct-grid,.loja{grid-template-columns:1fr}
  .passos-side{position:static}
@@ -272,11 +284,80 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
  .btn{padding:14px 20px}
 }
 
-.bh{min-height:88vh}
-.crumb{display:flex;gap:8px;font-size:.84rem;color:#aeb5bd;margin-bottom:20px}
+/* ===== página de balanças ===== */
+.hl-y{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.crumb{display:flex;gap:8px;font-size:.84rem;color:#aeb5bd;margin-bottom:22px;flex-wrap:wrap}
 .crumb a{color:#d9dde2;text-decoration:none}.crumb a:hover{color:var(--y)}
 .crumb span{color:var(--y)}
-.num{font-family:"Barlow Condensed";font-weight:700;font-size:2.6rem;color:var(--y);line-height:1;display:block;margin-bottom:6px;-webkit-text-stroke:1px var(--ink)}
+.bhero{padding:150px 0 80px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#23272c 0,var(--ink) 55%)}
+.bhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.bhero .wrap{position:relative}
+.bh-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.bh-txt h1{font-size:clamp(2.6rem,5.2vw,4.3rem);font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.bh-txt h1 span{color:var(--y)}
+.bh-txt p{font-size:1.1rem;color:#cfd4da;max-width:560px;margin-bottom:30px}
+.bh-img{position:relative;padding-left:22px}
+.bh-img::before{content:"";position:absolute;left:0;top:14%;bottom:0;width:12px;background:repeating-linear-gradient(to bottom,var(--y) 0 2px,transparent 2px 12px),repeating-linear-gradient(to bottom,var(--y) 0 2px,transparent 2px 60px);background-size:7px 100%,12px 100%;background-repeat:no-repeat}
+.bh-img img{width:100%;aspect-ratio:888/1015;object-fit:cover;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%,0 18%);border-radius:0 18px 18px 18px}
+.cap100{position:absolute;left:-6px;bottom:34px;background:var(--y);color:var(--ink);padding:14px 20px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);max-width:220px}
+.cap100 b{display:block;font-family:"Barlow Condensed";font-size:2.4rem;line-height:1}
+.cap100 span{font-size:.85rem;font-weight:600;line-height:1.3;display:block}
+.bstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.bstats div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--y);border-radius:10px;padding:16px 18px}
+.bstats b{display:block;font-family:"Barlow Condensed";font-size:1.7rem;line-height:1.1;color:#fff}
+.bstats span{font-size:.84rem;color:#a9b0b8}
+.tipos{padding:70px 0 100px;background:#fff}
+.tipos-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.tipos-head .kicker{justify-content:center}
+.tipos-head .lead{margin:0 auto}
+.feat{display:grid;grid-template-columns:1fr 1fr;background:var(--g0);border:1px solid var(--g1);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.feat img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.feat.rev img{order:2}
+.feat .tx{padding:44px 44px;display:flex;flex-direction:column;justify-content:center}
+.feat .cls{align-self:flex-start;background:var(--ink);color:var(--y);font-weight:700;font-size:.76rem;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.feat h3{font-size:2.3rem;text-transform:uppercase;margin-bottom:10px}
+.feat p{color:var(--g4);margin-bottom:18px}
+.feat .chips{margin-top:0}
+.feat .chips span{font-size:.82rem}
+.spec .chips{margin-top:0}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:4px solid var(--ink);margin-top:40px}
+.spec{padding:28px 26px 10px;border-right:1px solid var(--g2)}
+.spec:last-child{border-right:0}
+.spec .ic{width:46px;height:46px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin-bottom:14px}
+.spec .ic svg{width:22px;height:22px;color:var(--ink)}
+.spec h3{font-size:1.55rem;text-transform:uppercase;margin-bottom:6px}
+.spec p{color:var(--g4);font-size:.95rem;margin-bottom:14px}
+.srv{padding:100px 0 100px}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.srv-c{padding:32px 30px;border-right:1px solid rgba(255,255,255,.12)}
+.srv-c:last-child{border-right:0}
+.srv-c .num{display:block;font-family:"Barlow Condensed";font-weight:700;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--y);margin-bottom:10px}
+.srv-c h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:8px}
+.srv-c p{color:#c0c6cd;font-size:.96rem}
+.ipem-y{background:var(--y);color:var(--ink)}
+.ipem-y::before{background:var(--ink)}
+.ipem-y .selo{border-color:var(--ink);color:var(--ink)}
+.ipem-y .selo small,.ipem-y p{color:var(--g4)}
+.ipem-y h3 span{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.prz{background:var(--g1);padding:70px 0 90px}
+.prz-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.htl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;list-style:none;margin-top:56px}
+.htl-line{position:absolute;top:66px;left:10%;right:10%;height:4px;background:var(--g2);border-radius:4px}
+.htl-fill{position:absolute;inset:0;background:var(--ink);border-radius:4px;transform-origin:left;transform:scaleX(var(--p,0))}
+.htl li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.htl .day{font-family:"Barlow Condensed";font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.8px;color:var(--g3);height:26px;margin-bottom:8px;transition:color .4s}
+.htl .dot{position:relative;z-index:1;width:64px;height:64px;border-radius:14px;transform:rotate(45deg);background:#fff;border:2px solid var(--g2);display:grid;place-items:center;transition:background .4s,border-color .4s;margin-bottom:22px}
+.htl .dot>svg{width:26px;height:26px;color:var(--g3);transform:rotate(-45deg);transition:color .4s}
+.htl .dot .ok{position:absolute;right:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transform:rotate(-45deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.htl .dot .ok svg{width:12px;height:12px;color:var(--y)}
+.htl li.on .day{color:var(--ink)}
+.htl li.on .dot{background:var(--y);border-color:var(--ink)}
+.htl li.on .dot>svg{color:var(--ink)}
+.htl li.on .dot .ok{transform:rotate(-45deg) scale(1)}
+.htl .box{background:#fff;border-radius:12px;padding:18px 16px;border-top:4px solid var(--g2);flex:1;width:100%;transition:border-color .4s,transform .4s,box-shadow .4s}
+.htl li.on .box{border-top-color:var(--y);box-shadow:0 14px 30px rgba(20,22,25,.08);transform:translateY(-4px)}
+.htl h3{font-size:1.35rem;text-transform:uppercase;margin-bottom:6px}
+.htl p{font-size:.88rem;color:var(--g4);line-height:1.5}
 .faq{padding:80px 0 90px;background:#fff}
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
 .qa details{border-bottom:1px solid var(--g2);padding:18px 0}
@@ -292,7 +373,27 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
 .links-g{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .links-g a{border:1px solid rgba(255,255,255,.18);color:#d9dde2;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
 .links-g a:hover{border-color:var(--y);color:var(--y)}
-@media (max-width:1020px){.faq-grid{grid-template-columns:1fr;gap:30px}}
+@media (max-width:1020px){
+ .bh-grid,.prz-head,.faq-grid{grid-template-columns:1fr;gap:34px}
+ .bh-img{max-width:520px}
+ .bstats{grid-template-columns:1fr 1fr}
+ .feat,.feat.rev{grid-template-columns:1fr}
+ .feat.rev img{order:0}
+ .feat img{min-height:0;aspect-ratio:16/9}
+ .feat .tx{padding:28px 24px}
+ .specs,.srv-grid{grid-template-columns:1fr}
+ .spec{border-right:0;border-bottom:1px solid var(--g2);padding:24px 4px}
+ .srv-c{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+ .htl{grid-template-columns:1fr;gap:0;margin-top:40px}
+ .htl-line{top:40px;bottom:60px;left:31px;right:auto;width:4px;height:auto}
+ .htl-fill{transform-origin:top;transform:scaleY(var(--p,0))}
+ .htl li{display:grid;grid-template-columns:64px 1fr;column-gap:22px;text-align:left;align-items:start;padding-bottom:22px}
+ .htl .day{grid-column:2;height:auto;margin:0 0 4px}
+ .htl .dot{grid-row:1/span 2;grid-column:1;width:50px;height:50px;margin:6px 7px 0}
+ .htl .box{grid-column:2}
+ .htl li.on .box{transform:none}
+}
+@media (max-width:640px){.bh-img img{aspect-ratio:4/3.4;object-position:30% 60%}.bhero{padding:120px 0 60px}.cap100{bottom:16px}.bstats{gap:10px}.bstats b{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -333,7 +434,17 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
   <a href="../" aria-label="Qualimetro, início"><img src="../assets/logo-qualimetro-escura.png" alt="Qualimetro" width="421" height="104"></a>
   <ul class="menu" id="menu">
    <li><a href="../#sobre">A empresa</a></li>
-   <li><a href="../#instrumentos">Instrumentos</a></li>
+   <li class="dd cur"><a href="../#instrumentos" aria-haspopup="true">Instrumentos</a>
+    <ul class="sub">
+     <li><a href="./" class="cur" aria-current="page">Balanças</a></li>
+     <li><a href="../#instrumentos">Pressão e esfigmomanômetros</a></li>
+     <li><a href="../#instrumentos">Dimensional</a></li>
+     <li><a href="../#instrumentos">Temperatura e umidade</a></li>
+     <li><a href="../#instrumentos">Eletricidade</a></li>
+     <li><a href="../#instrumentos">Força e torque</a></li>
+     <li class="all"><a href="../#instrumentos">Todos os instrumentos →</a></li>
+    </ul>
+   </li>
    <li><a href="../#como-funciona">Como funciona</a></li>
    <li><a href="../#atendimento">Atendimento</a></li>
    <li><a href="https://qualimetro.lojaintegrada.com.br/" target="_blank" rel="noopener">Loja</a></li>
@@ -345,91 +456,111 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
 </header>
 
 <main>
-<section class="hero dark bh" id="inicio">
- <div class="hero-bg" style="background-image:url(../assets/balanca-lab.webp)" role="img" aria-label="Balança analítica de laboratório"></div>
+<section class="bhero dark" id="inicio">
  <div class="wrap">
-  <nav class="crumb" aria-label="Você está em"><a href="../">Início</a><span>›</span><a href="../#instrumentos">Massa</a><span>›</span>Balanças</nav>
-  <div class="hero-txt">
-   <div class="ipem-pill"><svg><use href="#i-shield"/></svg>Autorização IPEM-SP nº 10002096</div>
-   <h1>Calibração e manutenção de <span>balanças</span> no ABC</h1>
-   <p>Oficina autorizada pelo Inmetro/IPEM-SP para balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. Calibração com certificado digital, conserto e atendimento no local.</p>
-   <div class="ctas">
-    <a class="btn btn-y" href="#" data-wa><svg><use href="#i-wa"/></svg>Orçamento de balança no WhatsApp</a>
-    <a class="btn btn-o" href="tel:+551152421500"><svg><use href="#i-tel"/></svg>(11) 5242-1500</a>
+  <div class="bh-grid">
+   <div class="bh-txt">
+    <nav class="crumb" aria-label="Você está em"><a href="../">Início</a><span>›</span><a href="../#instrumentos">Instrumentos</a><span>›</span>Balanças</nav>
+    <div class="ipem-pill"><svg><use href="#i-shield"/></svg>Autorização IPEM-SP nº 10002096</div>
+    <h1>Calibração e manutenção de <span>balanças</span> no ABC</h1>
+    <p>Oficina autorizada pelo Inmetro/IPEM-SP para balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. Da balança analítica do laboratório à rodoviária do pátio.</p>
+    <div class="ctas">
+     <a class="btn btn-y" href="#" data-wa><svg><use href="#i-wa"/></svg>Orçamento de balança no WhatsApp</a>
+     <a class="btn btn-o" href="tel:+551152421500"><svg><use href="#i-tel"/></svg>(11) 5242-1500</a>
+    </div>
    </div>
-   <div class="stats">
-    <div class="stat"><b>100<i>t</i></b><span>capacidade autorizada</span></div>
-    <div class="stat"><b>I<i>–</i>IIII</b><span>classes de exatidão</span></div>
-    <div class="stat"><b>5<i>d</i></b><span>dias úteis no laboratório</span></div>
-    <div class="stat"><b>2004</b><span>em metrologia desde</span></div>
+   <div class="bh-img">
+    <img src="../assets/balanca-rodoviaria.webp" alt="Carreta sobre plataforma de balança rodoviária" width="888" height="1015">
+    <div class="cap100"><b>100 t</b><span>balanças rodoviárias atendidas no local</span></div>
    </div>
+  </div>
+  <div class="bstats">
+   <div><b>100.000 kg</b><span>capacidade autorizada pelo IPEM-SP</span></div>
+   <div><b>Classes I a IIII</b><span>da analítica à rodoviária</span></div>
+   <div><b>5 dias úteis</b><span>calibração no laboratório</span></div>
+   <div><b>Desde 2004</b><span>em metrologia no ABC</span></div>
   </div>
  </div>
 </section>
 
-<div class="zdiv" data-from="#141619" data-to="#ffffff"></div>
+<div class="zdiv flip" data-from="#141619" data-to="#ffffff"></div>
 
-<section class="grand" id="tipos">
+<section class="tipos" id="tipos">
  <div class="wrap">
-  <div class="grand-head reveal">
-   <div>
-    <span class="kicker">Balanças que atendemos</span>
-    <h2>Da analítica à <em>rodoviária</em></h2>
-   </div>
-   <p class="lead">Atendemos balanças de laboratório, comércio, indústria e transporte, no nosso laboratório em São Caetano do Sul ou na sua empresa.</p>
+  <div class="tipos-head reveal">
+   <span class="kicker">Balanças que atendemos</span>
+   <h2 style="color:var(--ink)">Cada balança tem a sua <span class="hl-y">exigência</span></h2>
+   <p class="lead">No laboratório em São Caetano do Sul ou na sua empresa, com pesos padrão e certificado digital.</p>
   </div>
-  <div class="grid-g">
-   <article class="card mid reveal"><div class="ph"><img src="../assets/balanca-lab.webp" alt="Balança analítica em laboratório" loading="lazy"><span class="badge">Classes I e II</span></div><div class="bd"><h3><span class="ic"><svg><use href="#i-flask"/></svg></span>Analítica e de precisão</h3><p class="desc">Laboratórios, farmacêuticas, indústria química e de alimentos. Calibração com pesos padrão e certificado para ISO 9001 e auditorias.</p><div class="chips"><span>Balança analítica</span><span>Semi-analítica</span><span>Balança de precisão</span><span>Balança de umidade</span></div></div></article>
-   <article class="card mid reveal"><div class="ph"><img src="../assets/caminhao.webp" alt="Caminhão de carga" loading="lazy"><span class="badge">Até 100.000 kg</span></div><div class="bd"><h3><span class="ic"><svg><use href="#i-truck"/></svg></span>Rodoviária</h3><p class="desc">Transportadoras, mineração, agronegócio e indústria. Manutenção e calibração no local, com a equipe e a frota da Qualimetro.</p><div class="chips"><span class="hl">Balança rodoviária</span><span>Balança ferroviária</span><span>Célula de carga</span></div></div></article>
-   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-scale"/></svg></span>Industrial e de plataforma</h3><p class="desc">Recebimento, expedição e linha de produção.</p><div class="chips"><span>Plataforma</span><span>Piso</span><span>Contadora</span><span>Suspensa</span></div></div></article>
-   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-cart"/></svg></span>Comercial</h3><p class="desc">Comércio, supermercados e balanças de pesagem a granel.</p><div class="chips"><span>Balança comercial</span><span>Computadora</span><span>Digital</span></div></div></article>
-   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-gauge"/></svg></span>Mecânica</h3><p class="desc">Balanças de ponteiro e de braço, ainda muito usadas na indústria.</p><div class="chips"><span>De ponteiro</span><span>De braço</span><span>Romana</span></div></div></article>
+  <article class="feat reveal">
+   <img src="../assets/balanca-lab.webp" alt="Balança analítica em laboratório" loading="lazy">
+   <div class="tx">
+    <span class="cls">Classes I e II</span>
+    <h3>Analítica e de precisão</h3>
+    <p>Laboratórios, farmacêuticas, indústria química e de alimentos. Calibração com pesos padrão, ambiente controlado e certificado para ISO 9001 e auditorias.</p>
+    <div class="chips"><span>Balança analítica</span><span>Semi-analítica</span><span>Balança de precisão</span><span>Balança de umidade</span></div>
+   </div>
+  </article>
+  <article class="feat rev reveal">
+   <img src="../assets/caminhao.webp" alt="Caminhão de carga" loading="lazy">
+   <div class="tx">
+    <span class="cls">Até 100.000 kg</span>
+    <h3>Rodoviária</h3>
+    <p>Transportadoras, mineração, agronegócio e indústria. Manutenção e calibração no local de instalação, com equipe e frota da Qualimetro.</p>
+    <div class="chips"><span class="hl">Balança rodoviária</span><span>Balança ferroviária</span><span>Célula de carga</span><span>Indicador de pesagem</span></div>
+   </div>
+  </article>
+  <div class="specs reveal">
+   <div class="spec"><span class="ic"><svg><use href="#i-scale"/></svg></span><h3>Industrial e de plataforma</h3><p>Recebimento, expedição e linha de produção.</p><div class="chips"><span>Plataforma</span><span>Piso</span><span>Contadora</span><span>Suspensa</span></div></div>
+   <div class="spec"><span class="ic"><svg><use href="#i-cart"/></svg></span><h3>Comercial</h3><p>Comércio, supermercados e pesagem a granel.</p><div class="chips"><span>Comercial</span><span>Computadora</span><span>Digital</span></div></div>
+   <div class="spec"><span class="ic"><svg><use href="#i-gauge"/></svg></span><h3>Mecânica</h3><p>Balanças de ponteiro e de braço, ainda muito usadas na indústria.</p><div class="chips"><span>De ponteiro</span><span>De braço</span><span>Romana</span></div></div>
   </div>
  </div>
 </section>
 
-<div class="zdiv flip" data-from="#ffffff" data-to="#eceef0"></div>
+<div class="zdiv" data-from="#ffffff" data-to="#141619"></div>
 
-<section class="sobre light" id="servicos">
+<section class="srv dark" id="servicos">
  <div class="wrap">
   <div class="reveal" style="max-width:760px">
    <span class="kicker">Serviços</span>
    <h2>Calibração, manutenção e <em>Inmetro</em>: qual você precisa?</h2>
-   <p class="lead">Três serviços diferentes que costumam ser confundidos. A Qualimetro faz os três e orienta qual se aplica à sua balança.</p>
+   <p class="lead">Três serviços que costumam ser confundidos. A Qualimetro faz os três e orienta qual se aplica à sua balança.</p>
   </div>
-  <div class="dif-grid">
-   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">01</span><h3>Calibração</h3><p>Compara a balança com pesos padrão e registra os erros em um certificado. É o que a ISO 9001, as auditorias e os clientes pedem para provar que a pesagem é confiável.</p></div></div>
-   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">02</span><h3>Manutenção e conserto</h3><p>Preventiva para evitar paradas e corretiva quando a balança falha: limpeza, troca de peças, células de carga, indicadores e ajuste. Amplo estoque de peças.</p></div></div>
-   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">03</span><h3>Exigências do Inmetro</h3><p>Balanças usadas no comércio precisam estar regulares no Inmetro/IPEM. Como oficina permissionária (nº 10002096), consertamos e deixamos a balança pronta para a verificação.</p></div></div>
+  <div class="srv-grid">
+   <div class="srv-c reveal"><span class="num">01</span><h3>Calibração</h3><p>Compara a balança com pesos padrão e registra os erros em um certificado. É o que a ISO 9001, as auditorias e os clientes pedem para provar que a pesagem é confiável.</p></div>
+   <div class="srv-c reveal"><span class="num">02</span><h3>Manutenção e conserto</h3><p>Preventiva para evitar paradas e corretiva quando a balança falha: limpeza, troca de peças, células de carga, indicadores e ajuste. Amplo estoque de peças.</p></div>
+   <div class="srv-c reveal"><span class="num">03</span><h3>Exigências do Inmetro</h3><p>Balanças usadas no comércio precisam estar regulares no Inmetro/IPEM. Como oficina permissionária, consertamos e deixamos a balança pronta para a verificação.</p></div>
   </div>
-  <div class="ipem reveal">
+  <div class="ipem ipem-y reveal">
    <div class="selo">IPEM<small>SP</small></div>
    <div>
     <h3>Oficina permissionária nº <span>10002096</span></h3>
-    <p>Autorizada pelo Inmetro/IPEM-SP para manutenção e reparo de balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. Consulte o registro no site oficial.</p>
+    <p>Autorizada pelo Inmetro/IPEM-SP para manutenção e reparo de balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII.</p>
    </div>
-   <a class="btn btn-y" href="https://servicos.rbmlq.gov.br/Oficina" target="_blank" rel="noopener">Verificar no Inmetro<svg><use href="#i-ext"/></svg></a>
+   <a class="btn btn-d" href="https://servicos.rbmlq.gov.br/Oficina" target="_blank" rel="noopener">Verificar no Inmetro<svg><use href="#i-ext"/></svg></a>
   </div>
  </div>
 </section>
 
-<div class="zdiv" data-from="#eceef0" data-to="#141619"></div>
+<div class="zdiv flip" data-from="#141619" data-to="#eceef0"></div>
 
-<section class="passos dark" id="prazos">
- <div class="wrap passos-grid">
-  <div class="passos-side reveal">
-   <span class="kicker">Prazos</span>
-   <h2>Quanto tempo leva a <em>calibração</em> da balança?</h2>
+<section class="prz" id="prazos">
+ <div class="wrap">
+  <div class="prz-head reveal">
+   <div>
+    <span class="kicker">Prazos</span>
+    <h2 style="color:var(--ink)">Quanto tempo leva a <span class="hl-y">calibração</span> da balança?</h2>
+   </div>
    <p class="lead">No laboratório, 5 dias úteis após o aceite. Na sua empresa, com data combinada. O certificado digital chega em até 5 dias úteis após a conclusão.</p>
-   <img src="../assets/balancas.webp" alt="Balanças digitais de precisão" loading="lazy">
   </div>
-  <ol class="tl" id="tl">
-   <div class="tl-line" id="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
-   <li class="reveal"><div class="dot"><svg><use href="#i-msg"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 1</span><h3>Orçamento</h3><p>Informe o tipo, a capacidade e a quantidade de balanças. Para rodoviárias, o local de instalação.</p></div></li>
-   <li class="reveal"><div class="dot"><svg><use href="#i-truck"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 2</span><h3>No laboratório ou no local</h3><p>Balanças portáteis vêm ao laboratório em São Caetano do Sul. Balanças fixas e rodoviárias são atendidas na sua empresa.</p><span class="note">Atendimento no local em horário comercial</span></div></li>
-   <li class="reveal"><div class="dot"><svg><use href="#i-scale"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 3</span><h3>Calibração com pesos padrão</h3><p>Ensaios de excentricidade, repetibilidade e linearidade, com ajuste quando necessário.</p><span class="note">5 dias úteis no laboratório</span></div></li>
-   <li class="reveal"><div class="dot"><svg><use href="#i-doc"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 4</span><h3>Certificado digital</h3><p>Em PDF, com os resultados e a incerteza de medição, pronto para a auditoria.</p></div></li>
-   <li class="reveal"><div class="dot"><svg><use href="#i-clock"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 5</span><h3>Aviso de vencimento</h3><p>Avisamos com antecedência quando a próxima calibração estiver perto de vencer.</p></div></li>
+  <ol class="htl" id="htl">
+   <div class="htl-line"><div class="htl-fill"></div></div>
+   <li><span class="day">Dia 0</span><div class="dot"><svg><use href="#i-msg"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div class="box"><h3>Orçamento e aceite</h3><p>Informe tipo, capacidade e quantidade. Para rodoviárias, o local de instalação.</p></div></li>
+   <li><span class="day">Dia 1</span><div class="dot"><svg><use href="#i-truck"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div class="box"><h3>Laboratório ou local</h3><p>Portáteis vêm ao laboratório. Fixas e rodoviárias, atendidas na sua empresa.</p></div></li>
+   <li><span class="day">Até 5 dias úteis</span><div class="dot"><svg><use href="#i-scale"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div class="box"><h3>Calibração</h3><p>Ensaios com pesos padrão e ajuste quando necessário.</p></div></li>
+   <li><span class="day">+ até 5 dias úteis</span><div class="dot"><svg><use href="#i-doc"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div class="box"><h3>Certificado digital</h3><p>PDF com resultados e incerteza, pronto para a auditoria.</p></div></li>
+   <li><span class="day">Antes de vencer</span><div class="dot"><svg><use href="#i-clock"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div class="box"><h3>Aviso de vencimento</h3><p>Avisamos quando a próxima calibração estiver perto.</p></div></li>
   </ol>
  </div>
 </section>
@@ -442,7 +573,7 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
  <div class="wrap faq-grid">
   <div class="reveal">
    <span class="kicker">Dúvidas frequentes</span>
-   <h2 style="color:var(--ink)">Perguntas sobre <span style="background:linear-gradient(transparent 62%,var(--y) 62%)">balanças</span></h2>
+   <h2 style="color:var(--ink)">Perguntas sobre <span class="hl-y">balanças</span></h2>
    <p class="lead">Não achou a sua dúvida? Fale com o comercial no WhatsApp.</p>
    <a class="btn btn-d" href="#" data-wa style="margin-top:20px"><svg><use href="#i-wa"/></svg>Tirar dúvida no WhatsApp</a>
   </div>
@@ -522,7 +653,7 @@ document.querySelectorAll('.zdiv').forEach(d=>{
 });
 
 // Faixa de segmentos
-const S=['Transportadoras','Mineração','Agronegócio','Indústria química','Farmacêutico','Alimentício','Supermercados','Laboratórios','Metalurgia','Logística','Construção civil'];
+const S=['Transportadoras','Mineração','Agronegócio','Indústria química','Farmacêutico','Alimentício','Supermercados','Laboratórios','Metalurgia','Logística','Construção civil'];const S0=['Indústria automotiva','Metalurgia','Alimentício','Farmacêutico','Saúde e hospitais','Transportadoras','Petroquímico','Mineração','Agroindústria','Construção civil','Indústria têxtil','Couros e calçados','Distribuidoras de medicamentos','Laboratórios'];
 const seq='<div class="marq-seq">'+S.map(s=>`<span>${s}</span><i></i>`).join('')+'</div>';
 document.getElementById('marq').innerHTML=seq+seq.replace('class="marq-seq"','class="marq-seq" aria-hidden="true"');
 
@@ -536,28 +667,15 @@ document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>d
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// Linha do passo a passo preenchida pelo scroll
-const tl=document.getElementById('tl'),line=document.getElementById('tl-line'),fill=document.getElementById('tl-fill');
-const items=[...tl.querySelectorAll('li')];
-function layout(){
- const t=tl.getBoundingClientRect().top;
- const c=el=>{const r=el.querySelector('.dot').getBoundingClientRect();return r.top+r.height/2-t};
- const a=c(items[0]),b=c(items[items.length-1]);
- line.style.top=a+'px';line.style.height=(b-a)+'px';
- return {a,b};
+// Passos na horizontal preenchidos pelo scroll
+const H=document.getElementById('htl'),HL=[...H.querySelectorAll('li')];
+function hprog(){
+ const r=H.getBoundingClientRect(),vh=innerHeight,mob=innerWidth<=1020;
+ let p=mob?(vh*.62-r.top-40)/(r.height-100):(vh*.88-r.top)/(vh*.5);
+ p=Math.max(0,Math.min(1,p));H.style.setProperty('--p',p);
+ HL.forEach((li,k)=>li.classList.toggle('on',p>0.02&&p>=k/(HL.length-1)-0.001));
 }
-let L=layout();
-function prog(){
- const r=line.getBoundingClientRect(),mark=innerHeight*.62;
- let p=(mark-r.top)/r.height;p=Math.max(0,Math.min(1,p));
- fill.style.transform=`scaleY(${p})`;
- items.forEach((li,k)=>{const f=k/(items.length-1);li.classList.toggle('on',p>=f-0.001&&(mark-r.top)>=-10)});
-}
-addEventListener('scroll',prog,{passive:true});
-addEventListener('resize',()=>{L=layout();prog()});
-addEventListener('load',()=>{L=layout();prog()});
-prog();
-
+addEventListener('scroll',hprog,{passive:true});addEventListener('resize',hprog);hprog();
 </script>
 </body>
 </html>

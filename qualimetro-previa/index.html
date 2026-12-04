@@ -55,6 +55,14 @@ header.solid{background:rgba(20,22,25,.96);backdrop-filter:blur(8px);box-shadow:
 .menu{display:flex;gap:26px;list-style:none}
 .menu a{color:#d9dde2;text-decoration:none;font-size:.92rem;font-weight:500}
 .menu a:hover{color:var(--y)}
+.menu li.dd{position:relative;padding:28px 0;margin:-28px 0}
+.menu li.dd>a::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.menu .sub{display:none;position:absolute;top:100%;left:-18px;list-style:none;background:var(--ink);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--y);border-radius:0 0 12px 12px;padding:10px;min-width:270px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.menu li.dd:hover .sub,.menu li.dd:focus-within .sub{display:block}
+.menu .sub a{display:block;padding:9px 12px;border-radius:8px;font-size:.9rem}
+.menu .sub a:hover{background:var(--ink2)}
+.menu .sub .all a{color:var(--y);font-weight:600;border-top:1px solid rgba(255,255,255,.08);border-radius:0;margin-top:4px}
+.menu .cur>a,.menu a.cur{color:var(--y)}
 .nav .btn{padding:11px 18px;font-size:.9rem}
 .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
 .burger svg{width:30px;height:30px}
@@ -237,6 +245,10 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
  .menu{display:none}
  .burger{display:block}
  .menu.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--ink);padding:16px 24px 24px;gap:16px}
+ .menu.open{max-height:calc(100vh - 110px);overflow:auto}
+ .menu li.dd{padding:0;margin:0}
+ .menu .sub{display:block;position:static;border:0;box-shadow:none;background:none;padding:6px 0 0 12px;min-width:0}
+ .menu .sub a{padding:6px 0;color:#aeb5bd}
  .nav .btn{display:none}
  .sobre-grid,.passos-grid,.area-grid,.ct-grid,.loja{grid-template-columns:1fr}
  .passos-side{position:static}
@@ -309,7 +321,17 @@ footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
   <a href="#inicio" aria-label="Qualimetro, início"><img src="assets/logo-qualimetro-escura.png" alt="Qualimetro" width="421" height="104"></a>
   <ul class="menu" id="menu">
    <li><a href="#sobre">A empresa</a></li>
-   <li><a href="#instrumentos">Instrumentos</a></li>
+   <li class="dd"><a href="#instrumentos" aria-haspopup="true">Instrumentos</a>
+    <ul class="sub">
+     <li><a href="calibracao-de-balancas/">Balanças</a></li>
+     <li><a href="#instrumentos">Pressão e esfigmomanômetros</a></li>
+     <li><a href="#instrumentos">Dimensional</a></li>
+     <li><a href="#instrumentos">Temperatura e umidade</a></li>
+     <li><a href="#instrumentos">Eletricidade</a></li>
+     <li><a href="#instrumentos">Força e torque</a></li>
+     <li class="all"><a href="#instrumentos">Todos os instrumentos →</a></li>
+    </ul>
+   </li>
    <li><a href="#como-funciona">Como funciona</a></li>
    <li><a href="#atendimento">Atendimento</a></li>
    <li><a href="https://qualimetro.lojaintegrada.com.br/" target="_blank" rel="noopener">Loja</a></li>
