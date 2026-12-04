@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibração e manutenção de balanças no ABC | Qualimetro</title>
+<meta name="description" content="Calibração, conserto e manutenção de balanças analíticas, comerciais, industriais e rodoviárias até 100 t no ABC. Oficina autorizada IPEM-SP nº 10002096. Certificado digital, 5 dias úteis.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141619">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Calibração e manutenção de balanças","serviceType":"Calibração de balanças","provider":{"@type":"LocalBusiness","name":"Qualimetro","telephone":"+55-11-5242-1500","address":{"@type":"PostalAddress","streetAddress":"Rua Arlindo Marchetti, 215 - Santa Maria","addressLocality":"São Caetano do Sul","addressRegion":"SP","postalCode":"09560-410","addressCountry":"BR"}},"areaServed":["ABC Paulista","São Paulo"]},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A Qualimetro é autorizada pelo Inmetro para consertar balanças?","acceptedAnswer":{"@type":"Answer","text":"Sim. A Qualimetro é oficina permissionária do Inmetro/IPEM-SP, autorização nº 10002096, para manutenção e reparo de balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII."}},{"@type":"Question","name":"Quanto tempo demora a calibração?","acceptedAnswer":{"@type":"Answer","text":"No laboratório, 5 dias úteis após o pedido de compras ou aceite. O certificado digital é enviado em até 5 dias úteis após a conclusão do serviço."}},{"@type":"Question","name":"Vocês calibram balança rodoviária?","acceptedAnswer":{"@type":"Answer","text":"Sim, até 100 toneladas, no local de instalação."}}]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://qualimetro.com.br/"},{"@type":"ListItem","position":2,"name":"Balanças"}]}]}
+</script>
+<style>
+:root{--y:#F5C400;--y2:#ffd83d;--ink:#141619;--ink2:#1d2024;--ink3:#2a2e33;--g0:#f5f6f7;--g1:#eceef0;--g2:#d5d9de;--g3:#6b737c;--g4:#3d434a;--w:#fff;--r:14px;--max:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--w);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;letter-spacing:.2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g3)}
+.kicker::before{content:"";width:28px;height:3px;background:var(--y)}
+.dark .kicker{color:#aeb5bd}
+h2{font-size:clamp(2.1rem,4.2vw,3.2rem);font-weight:700;margin:12px 0 14px;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--y)}
+.light h2 em{color:var(--ink);background:linear-gradient(transparent 62%,var(--y) 62%)}
+.lead{font-size:1.08rem;color:var(--g4);max-width:640px}
+.dark .lead{color:#c4cad1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-y{background:var(--y);color:var(--ink)}
+.btn-y:hover{background:var(--y2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,196,0,.3)}
+.btn-o{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-o:hover{border-color:var(--y);color:var(--y)}
+.btn-d{background:var(--ink);color:#fff}
+.btn-d:hover{background:var(--ink3);transform:translateY(-2px)}
+.dark{background:var(--ink);color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+.pv{position:fixed;top:0;left:0;right:0;z-index:70;height:30px;display:flex;align-items:center;justify-content:center;background:#0d0e10;color:#aeb5bd;font-size:.76rem;letter-spacing:.2px;border-bottom:1px solid rgba(245,196,0,.35);padding:0 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv b{color:var(--y);font-weight:600;margin-right:4px}
+header{top:30px!important}
+.pv .sm{display:none}
+@media (max-width:640px){.pv{font-size:.7rem}.pv .lg{display:none}.pv .sm{display:inline}}
+/* topo */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(20,22,25,.96);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.nav img{height:38px;width:auto}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{color:#d9dde2;text-decoration:none;font-size:.92rem;font-weight:500}
+.menu a:hover{color:var(--y)}
+.nav .btn{padding:11px 18px;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger svg{width:30px;height:30px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 150px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(assets/hero.webp) center/cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,25,.97) 0%,rgba(20,22,25,.9) 42%,rgba(20,22,25,.45) 75%,rgba(20,22,25,.25) 100%)}
+.hero .wrap{position:relative;width:100%}
+.hero-txt{max-width:640px}
+.ipem-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(245,196,0,.12);border:1px solid rgba(245,196,0,.45);color:var(--y);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:22px}
+.ipem-pill svg{width:16px;height:16px}
+.hero h1{font-size:clamp(2.7rem,6vw,4.7rem);font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.hero h1 span{color:var(--y)}
+.hero p{font-size:1.12rem;color:#cfd4da;max-width:560px;margin-bottom:32px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;max-width:760px;border-top:1px solid rgba(255,255,255,.14)}
+.stat{padding:18px 18px 0 0}
+.stat b{display:block;font-family:"Barlow Condensed";font-size:2.3rem;color:#fff;line-height:1}
+.stat b i{font-style:normal;color:var(--y)}
+.stat span{font-size:.84rem;color:#a9b0b8}
+.gauge{position:absolute;right:6%;bottom:150px;width:150px;opacity:.9}
+
+/* divisória em Z (régua) */
+.zdiv{display:block;width:100%;height:90px;margin:-1px 0;position:relative;z-index:2}
+.zdiv svg{display:block;width:100%;height:100%}
+.zdiv.flip svg{transform:scaleX(-1)}
+.mapa .zdiv{position:absolute;top:-1px;left:0;right:0;margin:0}
+
+/* sobre + IPEM */
+.light{background:var(--g1)}
+.sobre{padding:60px 0 60px}
+.sobre-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.sobre-foto{position:relative}
+.sobre-foto img{border-radius:var(--r);aspect-ratio:4/4.4;object-fit:cover;width:100%;clip-path:polygon(0 0,100% 0,100% 82%,78% 100%,0 100%)}
+.sobre-foto .tag{position:absolute;left:-18px;bottom:40px;background:var(--ink);color:#fff;border-left:5px solid var(--y);padding:16px 20px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.tag b{font-family:"Barlow Condensed";font-size:2rem;line-height:1;display:block;color:var(--y)}
+.tag span{font-size:.85rem;color:#cfd4da}
+.sobre p{color:var(--g4);margin-bottom:14px}
+.servs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.servs span{background:#fff;border:1px solid var(--g2);padding:7px 13px;border-radius:999px;font-size:.86rem;font-weight:600}
+.ipem{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:26px 28px;margin-top:60px;position:relative;overflow:hidden}
+.ipem::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--y)}
+.selo{width:84px;height:84px;border-radius:50%;border:2px dashed var(--y);display:grid;place-items:center;text-align:center;font-family:"Barlow Condensed";font-weight:700;color:var(--y);line-height:1;font-size:1.05rem}
+.selo small{display:block;font-size:.7rem;color:#c4cad1;font-family:Inter;font-weight:600;margin-top:3px}
+.ipem h3{font-size:1.7rem;text-transform:uppercase}
+.ipem h3 span{color:var(--y)}
+.ipem p{color:#c4cad1;font-size:.95rem;margin-top:4px}
+
+/* grandezas */
+.grand{padding:70px 0 100px;background:#fff}
+.grand-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.grid-g{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{background:var(--g0);border:1px solid var(--g1);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,22,25,.1)}
+.card.big{grid-column:span 3}
+.card.mid{grid-column:span 3}
+.card.sm{grid-column:span 2}
+.card .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--g2)}
+.card.big .ph{aspect-ratio:16/8}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .ph .badge{position:absolute;left:14px;top:14px;background:var(--y);color:var(--ink);font-size:.74rem;font-weight:700;padding:6px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.6px}
+.card .bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.65rem;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.card h3 .ic{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.card h3 .ic svg{width:21px;height:21px;color:var(--y)}
+.card .desc{color:var(--g4);font-size:.95rem;margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:.8rem;background:#fff;border:1px solid var(--g2);border-radius:6px;padding:4px 9px;color:var(--g4)}
+.chips span.hl{background:var(--ink);color:var(--y);border-color:var(--ink);font-weight:600}
+.chips .more{background:none;border:1px dashed var(--g3);color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit;font-size:.8rem;border-radius:6px;padding:4px 9px}
+.chips .extra{display:none}
+.chips.open .extra{display:inline-block}
+.chips.open .more{display:none}
+.ask{grid-column:span 6;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--y);border-radius:var(--r);padding:26px 30px}
+.ask h3{font-size:1.9rem;text-transform:uppercase}
+.ask p{font-size:.98rem}
+
+/* faixa animada */
+.marq{background:var(--y);color:var(--ink);overflow:hidden;padding:20px 0;transform:rotate(-1.6deg) scale(1.03);margin:-14px 0;position:relative;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.marq-track{display:flex;width:max-content;animation:marq 60s linear infinite}
+.marq-seq{display:flex;align-items:center;flex:none}
+.marq-seq span{font-family:"Barlow Condensed";font-size:2.4rem;font-weight:700;text-transform:uppercase;white-space:nowrap;padding:0 22px;line-height:1}
+.marq-seq i{width:12px;height:12px;background:var(--ink);transform:rotate(45deg);flex:none}
+@keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.marq-track{animation:none}.reveal{opacity:1;transform:none}}
+
+/* como funciona */
+.passos{padding:120px 0 110px}
+.passos-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.passos-side{position:sticky;top:110px}
+.passos-side img{border-radius:var(--r);margin-top:30px;aspect-ratio:4/3;object-fit:cover;width:100%;clip-path:polygon(0 0,100% 0,100% 100%,22% 100%,0 82%)}
+.tl{position:relative;list-style:none}
+.tl-line{position:absolute;left:31px;width:3px;background:rgba(255,255,255,.12);border-radius:3px}
+.tl-fill{position:absolute;inset:0;background:var(--y);transform-origin:top;transform:scaleY(0);border-radius:3px}
+.tl li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:22px;padding-bottom:44px}
+.tl li:last-child{padding-bottom:0}
+.tl .dot{position:relative;width:64px;height:64px;border-radius:50%;background:var(--ink2);border:2px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background .4s,border-color .4s;z-index:1}
+.tl .dot svg{width:27px;height:27px;color:#9aa2ab;transition:color .4s}
+.tl .dot .ok{position:absolute;right:-3px;top:-3px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tl .dot .ok svg{width:13px;height:13px;color:var(--ink)}
+.tl li.on .dot{background:var(--y);border-color:var(--y)}
+.tl li.on .dot>svg{color:var(--ink)}
+.tl li.on .dot .ok{transform:scale(1)}
+.tl .n{font-family:"Barlow Condensed";font-size:.95rem;color:var(--y);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.tl h3{font-size:1.75rem;text-transform:uppercase;margin:2px 0 6px}
+.tl p{color:#c0c6cd;font-size:.98rem}
+.tl .note{display:inline-block;margin-top:10px;font-size:.84rem;background:rgba(245,196,0,.1);color:var(--y);border:1px solid rgba(245,196,0,.3);padding:5px 11px;border-radius:7px}
+
+/* diferenciais */
+.dif{padding:70px 0 100px;background:var(--g2)}
+.dif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.dcard{background:#fff;border-radius:var(--r);overflow:hidden}
+.dcard img{aspect-ratio:4/3;object-fit:cover;width:100%;clip-path:polygon(0 0,100% 0,100% 86%,60% 86%,48% 100%,0 100%)}
+.dcard .bd{padding:6px 24px 26px}
+.dcard h3{font-size:1.65rem;text-transform:uppercase;margin-bottom:6px}
+.dcard p{color:var(--g4);font-size:.95rem}
+.loja{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;background:var(--ink);color:#fff;border-radius:var(--r);overflow:hidden}
+.loja .tx{padding:44px}
+.loja h3{font-size:2.3rem;text-transform:uppercase;margin:10px 0}
+.loja h3 span{color:var(--y)}
+.loja p{color:#c4cad1;margin-bottom:24px}
+.loja img{width:100%;height:100%;object-fit:cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,8% 50%)}
+
+/* área */
+.area{padding:70px 0 100px;background:#fff}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.area-foto{position:relative}
+.area-foto img{border-radius:var(--r);aspect-ratio:5/4;object-fit:cover;width:100%}
+.area-foto .tag{position:absolute;right:-16px;bottom:-22px;background:var(--y);color:var(--ink);border-left:0;padding:16px 20px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.area-foto .tag b{color:var(--ink)}
+.area-foto .tag span{color:var(--ink)}
+.cidades{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.cidades div{display:flex;align-items:center;gap:10px;background:var(--g0);border:1px solid var(--g1);border-radius:10px;padding:11px 14px;font-weight:600;font-size:.94rem}
+.cidades div svg{width:18px;height:18px;color:var(--ink);flex:none}
+.cidades div.hq{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cidades div.hq svg{color:var(--y)}
+.cidades div.sp{grid-column:span 2;background:var(--y);border-color:var(--y)}
+
+/* contato */
+.contato{padding:110px 0 0}
+.ct-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+form{background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:30px}
+form h3{font-size:1.8rem;text-transform:uppercase;margin-bottom:4px}
+form .sub{color:#aeb5bd;font-size:.92rem;margin-bottom:20px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.82rem;font-weight:600;color:#c4cad1;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:6px;background:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:12px 14px;color:#fff;font:inherit;font-size:.95rem}
+input:focus,textarea:focus{outline:none;border-color:var(--y)}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+form .priv{font-size:.76rem;color:#8d959e;margin-top:12px}
+.info{list-style:none;display:grid;gap:12px;margin-top:26px}
+.info li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center}
+.info .ic{width:46px;height:46px;border-radius:12px;background:var(--ink2);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center}
+.info .ic svg{width:21px;height:21px;color:var(--y)}
+.info small{display:block;color:#8d959e;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.info a,.info span{color:#fff;text-decoration:none;font-weight:600}
+.info a:hover{color:var(--y)}
+.mapa{margin-top:80px;position:relative}
+.mapa iframe{display:block;width:100%;height:420px;border:0;filter:grayscale(.35) contrast(1.05)}
+
+footer{background:#0d0e10;color:#9aa2ab;padding:46px 0 30px;font-size:.88rem}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.ft img{height:34px;width:auto;margin-bottom:12px}
+.ft a{color:#c4cad1;text-decoration:none}
+.ft a:hover{color:var(--y)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.8rem}
+
+.wa{isolation:isolate;position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:pulse 2.4s ease-out infinite}
+.wa::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wa::before,.wa::after{animation:none;display:none}}
+.wa svg{width:32px;height:32px;color:#fff}
+
+@media (max-width:1020px){
+ .menu{display:none}
+ .burger{display:block}
+ .menu.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--ink);padding:16px 24px 24px;gap:16px}
+ .nav .btn{display:none}
+ .sobre-grid,.passos-grid,.area-grid,.ct-grid,.loja{grid-template-columns:1fr}
+ .passos-side{position:static}
+ .grid-g{grid-template-columns:repeat(2,1fr)}
+ .card.big,.ask{grid-column:span 2}
+ .card.mid,.card.sm{grid-column:span 1}
+ .sobre-foto img{aspect-ratio:16/10}
+ .sobre{padding-bottom:70px}
+ .dif-grid{grid-template-columns:1fr 1fr}
+ .gauge{display:none}
+ .loja img{clip-path:none;max-height:300px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ .hero{padding:110px 0 120px;min-height:auto}
+ .hero-bg::after{background:linear-gradient(180deg,rgba(20,22,25,.82),rgba(20,22,25,.96))}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:16px 10px 0 0}
+ .grid-g,.dif-grid{grid-template-columns:1fr}
+ .card.big,.card.mid,.card.sm,.ask{grid-column:span 1}
+ .ipem{grid-template-columns:1fr;text-align:left}
+ .zdiv{height:54px}
+ .marq-seq span{font-size:1.8rem;padding:0 16px}
+ .cidades{grid-template-columns:1fr 1fr;gap:8px}
+ .cidades div{font-size:.84rem;padding:10px 11px}
+ .cidades div.sp{grid-column:span 1}
+ .f2{grid-template-columns:1fr}
+ .sobre-foto .tag{left:10px}
+ .area-foto .tag{right:10px}
+ .loja .tx{padding:30px 24px}
+ .btn{padding:14px 20px}
+}
+
+.bh{min-height:88vh}
+.crumb{display:flex;gap:8px;font-size:.84rem;color:#aeb5bd;margin-bottom:20px}
+.crumb a{color:#d9dde2;text-decoration:none}.crumb a:hover{color:var(--y)}
+.crumb span{color:var(--y)}
+.num{font-family:"Barlow Condensed";font-weight:700;font-size:2.6rem;color:var(--y);line-height:1;display:block;margin-bottom:6px;-webkit-text-stroke:1px var(--ink)}
+.faq{padding:80px 0 90px;background:#fff}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.qa details{border-bottom:1px solid var(--g2);padding:18px 0}
+.qa summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:"Barlow Condensed";font-size:1.8rem;line-height:.8;color:var(--ink);background:var(--y);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .3s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{color:var(--g4);margin-top:10px}
+.cta-y{background:var(--y);padding:40px 0 30px}
+.cta-y .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-y h2{margin:0 0 4px;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.outros{padding:60px 0 70px}
+.links-g{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links-g a{border:1px solid rgba(255,255,255,.18);color:#d9dde2;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
+.links-g a:hover{border-color:var(--y);color:var(--y)}
+@media (max-width:1020px){.faq-grid{grid-template-columns:1fr;gap:30px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></g></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></g></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></g></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></g></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0ZM19 7l-3 7a3 3 0 0 0 6 0Z"/></g></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0Z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 6c3 0 3 2 6 2s3-2 6-2 3 2 6 2M2 12c3 0 3 2 6 2s3-2 6-2 3 2 6 2M2 18c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/></symbol>
+  <symbol id="i-beaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></g></symbol>
+  <symbol id="i-oven" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M7 5.5h.01M11 5.5h.01M8 12h8v5H8z"/></g></symbol>
+ </defs>
+</svg>
+
+<div class="pv" role="note"><span class="lg"><b>Prévia</b>modelo de página do site completo, por Natalia Vaz · proposta 2026-QM-02 · fotos ilustrativas · válida até 15/12/2026</span><span class="sm"><b>Prévia</b>Natalia Vaz · proposta 2026-QM-02 · até 15/12/2026</span></div>
+<header id="topo">
+ <div class="wrap nav">
+  <a href="../" aria-label="Qualimetro, início"><img src="../assets/logo-qualimetro-escura.png" alt="Qualimetro" width="421" height="104"></a>
+  <ul class="menu" id="menu">
+   <li><a href="../#sobre">A empresa</a></li>
+   <li><a href="../#instrumentos">Instrumentos</a></li>
+   <li><a href="../#como-funciona">Como funciona</a></li>
+   <li><a href="../#atendimento">Atendimento</a></li>
+   <li><a href="https://qualimetro.lojaintegrada.com.br/" target="_blank" rel="noopener">Loja</a></li>
+   <li><a href="../#contato">Contato</a></li>
+  </ul>
+  <a class="btn btn-y" href="#" data-wa><svg><use href="#i-wa"/></svg>Pedir orçamento</a>
+  <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero dark bh" id="inicio">
+ <div class="hero-bg" style="background-image:url(../assets/balanca-lab.webp)" role="img" aria-label="Balança analítica de laboratório"></div>
+ <div class="wrap">
+  <nav class="crumb" aria-label="Você está em"><a href="../">Início</a><span>›</span><a href="../#instrumentos">Massa</a><span>›</span>Balanças</nav>
+  <div class="hero-txt">
+   <div class="ipem-pill"><svg><use href="#i-shield"/></svg>Autorização IPEM-SP nº 10002096</div>
+   <h1>Calibração e manutenção de <span>balanças</span> no ABC</h1>
+   <p>Oficina autorizada pelo Inmetro/IPEM-SP para balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. Calibração com certificado digital, conserto e atendimento no local.</p>
+   <div class="ctas">
+    <a class="btn btn-y" href="#" data-wa><svg><use href="#i-wa"/></svg>Orçamento de balança no WhatsApp</a>
+    <a class="btn btn-o" href="tel:+551152421500"><svg><use href="#i-tel"/></svg>(11) 5242-1500</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>100<i>t</i></b><span>capacidade autorizada</span></div>
+    <div class="stat"><b>I<i>–</i>IIII</b><span>classes de exatidão</span></div>
+    <div class="stat"><b>5<i>d</i></b><span>dias úteis no laboratório</span></div>
+    <div class="stat"><b><i>+</i>15</b><span>anos em metrologia</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="zdiv" data-from="#141619" data-to="#ffffff"></div>
+
+<section class="grand" id="tipos">
+ <div class="wrap">
+  <div class="grand-head reveal">
+   <div>
+    <span class="kicker">Balanças que atendemos</span>
+    <h2>Da analítica à <em>rodoviária</em></h2>
+   </div>
+   <p class="lead">Atendemos balanças de laboratório, comércio, indústria e transporte, no nosso laboratório em São Caetano do Sul ou na sua empresa.</p>
+  </div>
+  <div class="grid-g">
+   <article class="card mid reveal"><div class="ph"><img src="../assets/balanca-lab.webp" alt="Balança analítica em laboratório" loading="lazy"><span class="badge">Classes I e II</span></div><div class="bd"><h3><span class="ic"><svg><use href="#i-flask"/></svg></span>Analítica e de precisão</h3><p class="desc">Laboratórios, farmacêuticas, indústria química e de alimentos. Calibração com pesos padrão e certificado para ISO 9001 e auditorias.</p><div class="chips"><span>Balança analítica</span><span>Semi-analítica</span><span>Balança de precisão</span><span>Balança de umidade</span></div></div></article>
+   <article class="card mid reveal"><div class="ph"><img src="../assets/caminhao.webp" alt="Caminhão de carga" loading="lazy"><span class="badge">Até 100.000 kg</span></div><div class="bd"><h3><span class="ic"><svg><use href="#i-truck"/></svg></span>Rodoviária</h3><p class="desc">Transportadoras, mineração, agronegócio e indústria. Manutenção e calibração no local, com a equipe e a frota da Qualimetro.</p><div class="chips"><span class="hl">Balança rodoviária</span><span>Balança ferroviária</span><span>Célula de carga</span></div></div></article>
+   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-scale"/></svg></span>Industrial e de plataforma</h3><p class="desc">Recebimento, expedição e linha de produção.</p><div class="chips"><span>Plataforma</span><span>Piso</span><span>Contadora</span><span>Suspensa</span></div></div></article>
+   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-cart"/></svg></span>Comercial</h3><p class="desc">Comércio, supermercados e balanças de pesagem a granel.</p><div class="chips"><span>Balança comercial</span><span>Computadora</span><span>Digital</span></div></div></article>
+   <article class="card sm reveal"><div class="bd"><h3><span class="ic"><svg><use href="#i-gauge"/></svg></span>Mecânica</h3><p class="desc">Balanças de ponteiro e de braço, ainda muito usadas na indústria.</p><div class="chips"><span>De ponteiro</span><span>De braço</span><span>Romana</span></div></div></article>
+  </div>
+ </div>
+</section>
+
+<div class="zdiv flip" data-from="#ffffff" data-to="#eceef0"></div>
+
+<section class="sobre light" id="servicos">
+ <div class="wrap">
+  <div class="reveal" style="max-width:760px">
+   <span class="kicker">Serviços</span>
+   <h2>Calibração, manutenção e <em>Inmetro</em>: qual você precisa?</h2>
+   <p class="lead">Três serviços diferentes que costumam ser confundidos. A Qualimetro faz os três e orienta qual se aplica à sua balança.</p>
+  </div>
+  <div class="dif-grid">
+   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">01</span><h3>Calibração</h3><p>Compara a balança com pesos padrão e registra os erros em um certificado. É o que a ISO 9001, as auditorias e os clientes pedem para provar que a pesagem é confiável.</p></div></div>
+   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">02</span><h3>Manutenção e conserto</h3><p>Preventiva para evitar paradas e corretiva quando a balança falha: limpeza, troca de peças, células de carga, indicadores e ajuste. Amplo estoque de peças.</p></div></div>
+   <div class="dcard reveal"><div class="bd" style="padding-top:26px"><span class="num">03</span><h3>Exigências do Inmetro</h3><p>Balanças usadas no comércio precisam estar regulares no Inmetro/IPEM. Como oficina permissionária (nº 10002096), consertamos e deixamos a balança pronta para a verificação.</p></div></div>
+  </div>
+  <div class="ipem reveal">
+   <div class="selo">IPEM<small>SP</small></div>
+   <div>
+    <h3>Oficina permissionária nº <span>10002096</span></h3>
+    <p>Autorizada pelo Inmetro/IPEM-SP para manutenção e reparo de balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. Consulte o registro no site oficial.</p>
+   </div>
+   <a class="btn btn-y" href="https://servicos.rbmlq.gov.br/Oficina" target="_blank" rel="noopener">Verificar no Inmetro<svg><use href="#i-ext"/></svg></a>
+  </div>
+ </div>
+</section>
+
+<div class="zdiv" data-from="#eceef0" data-to="#141619"></div>
+
+<section class="passos dark" id="prazos">
+ <div class="wrap passos-grid">
+  <div class="passos-side reveal">
+   <span class="kicker">Prazos</span>
+   <h2>Quanto tempo leva a <em>calibração</em> da balança?</h2>
+   <p class="lead">No laboratório, 5 dias úteis após o aceite. Na sua empresa, com data combinada. O certificado digital chega em até 5 dias úteis após a conclusão.</p>
+   <img src="../assets/balancas.webp" alt="Balanças digitais de precisão" loading="lazy">
+  </div>
+  <ol class="tl" id="tl">
+   <div class="tl-line" id="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
+   <li class="reveal"><div class="dot"><svg><use href="#i-msg"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 1</span><h3>Orçamento</h3><p>Informe o tipo, a capacidade e a quantidade de balanças. Para rodoviárias, o local de instalação.</p></div></li>
+   <li class="reveal"><div class="dot"><svg><use href="#i-truck"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 2</span><h3>No laboratório ou no local</h3><p>Balanças portáteis vêm ao laboratório em São Caetano do Sul. Balanças fixas e rodoviárias são atendidas na sua empresa.</p><span class="note">Atendimento no local em horário comercial</span></div></li>
+   <li class="reveal"><div class="dot"><svg><use href="#i-scale"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 3</span><h3>Calibração com pesos padrão</h3><p>Ensaios de excentricidade, repetibilidade e linearidade, com ajuste quando necessário.</p><span class="note">5 dias úteis no laboratório</span></div></li>
+   <li class="reveal"><div class="dot"><svg><use href="#i-doc"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 4</span><h3>Certificado digital</h3><p>Em PDF, com os resultados e a incerteza de medição, pronto para a auditoria.</p></div></li>
+   <li class="reveal"><div class="dot"><svg><use href="#i-clock"/></svg><span class="ok"><svg><use href="#i-check"/></svg></span></div><div><span class="n">Passo 5</span><h3>Aviso de vencimento</h3><p>Avisamos com antecedência quando a próxima calibração estiver perto de vencer.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<div class="marq" aria-label="Quem usa balanças calibradas pela Qualimetro">
+ <div class="marq-track" id="marq"></div>
+</div>
+
+<section class="faq" id="duvidas">
+ <div class="wrap faq-grid">
+  <div class="reveal">
+   <span class="kicker">Dúvidas frequentes</span>
+   <h2 style="color:var(--ink)">Perguntas sobre <span style="background:linear-gradient(transparent 62%,var(--y) 62%)">balanças</span></h2>
+   <p class="lead">Não achou a sua dúvida? Fale com o comercial no WhatsApp.</p>
+   <a class="btn btn-d" href="#" data-wa style="margin-top:20px"><svg><use href="#i-wa"/></svg>Tirar dúvida no WhatsApp</a>
+  </div>
+  <div class="qa reveal">
+   <details open><summary>A Qualimetro é autorizada pelo Inmetro para consertar balanças?</summary><p>Sim. A Qualimetro é oficina permissionária do Inmetro/IPEM-SP, autorização nº 10002096, para manutenção e reparo de balanças mecânicas e eletrônicas até 100.000 kg, classes I a IIII. O registro pode ser consultado no site do Inmetro.</p></details>
+   <details><summary>Com que frequência devo calibrar uma balança?</summary><p>A periodicidade é definida pela empresa ou pelo sistema de qualidade, conforme o uso e a exigência do cliente. A maioria das empresas calibra a cada 12 meses. A Qualimetro registra a data escolhida e avisa antes do vencimento.</p></details>
+   <details><summary>Quanto tempo demora a calibração?</summary><p>No laboratório, 5 dias úteis após o pedido de compras ou aceite. No local, com data combinada. O certificado digital é enviado em até 5 dias úteis após a conclusão do serviço.</p></details>
+   <details><summary>Vocês calibram balança rodoviária?</summary><p>Sim, até 100 toneladas. A manutenção e a calibração de balanças rodoviárias são feitas no local de instalação.</p></details>
+   <details><summary>Como envio a balança para o laboratório?</summary><p>Leve ou envie ao laboratório na Rua Arlindo Marchetti, 215, em São Caetano do Sul, com a NF de remessa para conserto (ou um protocolo com os itens) e envie o XML para comercial@qualimetro.com.br.</p></details>
+   <details><summary>Quais cidades vocês atendem?</summary><p>Todo o ABC (São Caetano do Sul, Santo André, São Bernardo do Campo, Diadema, Mauá, Ribeirão Pires e Rio Grande da Serra) e a cidade de São Paulo. Para o interior e outros estados, consulte.</p></details>
+  </div>
+ </div>
+</section>
+
+<div class="zdiv flip" data-from="#ffffff" data-to="#F5C400"></div>
+<section class="cta-y">
+ <div class="wrap">
+  <div><h2>Sua balança está com a calibração em dia?</h2><p>Mande a capacidade e a quantidade de balanças e receba o orçamento.</p></div>
+  <a class="btn btn-d" href="#" data-wa><svg><use href="#i-wa"/></svg>Pedir orçamento</a>
+ </div>
+</section>
+<div class="zdiv" data-from="#F5C400" data-to="#141619"></div>
+
+<section class="dark outros">
+ <div class="wrap">
+  <span class="kicker">Outros instrumentos</span>
+  <div class="links-g">
+   <a href="../#instrumentos">Pressão e esfigmomanômetros</a><a href="../#instrumentos">Dimensional</a><a href="../#instrumentos">Temperatura e umidade</a><a href="../#instrumentos">Eletricidade</a><a href="../#instrumentos">Força e torque</a><a href="../#instrumentos">Qualificação térmica</a>
+  </div>
+ </div>
+</section>
+</main>
+
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div>
+    <img src="../assets/logo-qualimetro-escura.png" alt="Qualimetro" width="421" height="104" loading="lazy">
+    <p>Calibração, ajuste e manutenção de instrumentos de medição.<br>CNPJ 06.219.543/0001-80</p>
+   </div>
+   <div>
+    <p>Rua Arlindo Marchetti, 215, Santa Maria<br>São Caetano do Sul/SP · CEP 09560-410</p>
+    <p><a href="tel:+551152421500">(11) 5242-1500</a> · <a href="mailto:comercial@qualimetro.com.br">comercial@qualimetro.com.br</a></p>
+   </div>
+   <div>
+    <p><a href="https://qualimetro.lojaintegrada.com.br/" target="_blank" rel="noopener">Loja online</a></p>
+    <p><a href="https://servicos.rbmlq.gov.br/Oficina" target="_blank" rel="noopener">Autorização IPEM-SP nº 10002096</a></p>
+   </div>
+  </div>
+  <div class="ft-bottom">
+   <span>© 2026 Qualimetro. Todos os direitos reservados.</span>
+   <span>Aviso de privacidade: os dados enviados pelo formulário são usados apenas para responder ao seu pedido e não são compartilhados.</span>
+  </div>
+ </div>
+</footer>
+
+<a class="wa" href="#" data-wa aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+// WhatsApp
+const WA='https://wa.me/5511972444071?text='+encodeURIComponent('Olá! Vim pelo site da Qualimetro e gostaria de um orçamento de calibração/manutenção de balança.');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
+
+// Divisórias em Z com marcas de régua
+document.querySelectorAll('.zdiv').forEach(d=>{
+ const from=d.dataset.from,to=d.dataset.to;
+ const A=30,B=70,x1=520,x2=900;
+ let ticks='';
+ for(let x=12;x<x1-8;x+=16){const L=(x-12)%80===0?16:8;ticks+=`M${x} ${A}V${A+L}`}
+ for(let x=x2+12;x<1440;x+=16){const L=(x-x2-12)%80===0?16:8;ticks+=`M${x} ${B}V${B+L}`}
+ d.innerHTML=`<svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  ${to==='transparent'?`<path d="M0 0H1440V${B}H${x2}L${x1} ${A}H0Z" fill="${from}"/>`:`<rect width="1440" height="90" fill="${from}"/><path d="M0 ${A}H${x1}L${x2} ${B}H1440V90H0Z" fill="${to}"/>`}
+  <path d="${ticks}" stroke="#F5C400" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".85"/>
+  <path d="M0 ${A}H${x1}L${x2} ${B}H1440" fill="none" stroke="#F5C400" stroke-width="4" vector-effect="non-scaling-stroke"/>
+ </svg>`;
+});
+
+// Faixa de segmentos
+const S=['Transportadoras','Mineração','Agronegócio','Indústria química','Farmacêutico','Alimentício','Supermercados','Laboratórios','Metalurgia','Logística','Construção civil'];
+const seq='<div class="marq-seq">'+S.map(s=>`<span>${s}</span><i></i>`).join('')+'</div>';
+document.getElementById('marq').innerHTML=seq+seq.replace('class="marq-seq"','class="marq-seq" aria-hidden="true"');
+
+// Topo sólido ao rolar
+const hd=document.getElementById('topo');
+const onS=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onS,{passive:true});onS();
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+// Aparecer ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Linha do passo a passo preenchida pelo scroll
+const tl=document.getElementById('tl'),line=document.getElementById('tl-line'),fill=document.getElementById('tl-fill');
+const items=[...tl.querySelectorAll('li')];
+function layout(){
+ const t=tl.getBoundingClientRect().top;
+ const c=el=>{const r=el.querySelector('.dot').getBoundingClientRect();return r.top+r.height/2-t};
+ const a=c(items[0]),b=c(items[items.length-1]);
+ line.style.top=a+'px';line.style.height=(b-a)+'px';
+ return {a,b};
+}
+let L=layout();
+function prog(){
+ const r=line.getBoundingClientRect(),mark=innerHeight*.62;
+ let p=(mark-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+ fill.style.transform=`scaleY(${p})`;
+ items.forEach((li,k)=>{const f=k/(items.length-1);li.classList.toggle('on',p>=f-0.001&&(mark-r.top)>=-10)});
+}
+addEventListener('scroll',prog,{passive:true});
+addEventListener('resize',()=>{L=layout();prog()});
+addEventListener('load',()=>{L=layout();prog()});
+prog();
+
+</script>
+</body>
+</html>
