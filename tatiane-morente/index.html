@@ -165,5 +165,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })();
 
 </script>
+<script>
+/* Origem Google: ?origem=google ou clique do Google Ads (gclid, gbraid, wbraid).
+   Fica guardada na sessão e troca a mensagem dos botões de WhatsApp. */
+(function () {
+  var MSG_GOOGLE = 'Olá, Dra. Tatiane! Encontrei seu site no Google e gostaria de atendimento.';
+  var KEY = 'tm_origem';
+  try {
+    var p = new URLSearchParams(location.search);
+    if ((p.get('origem') || '').toLowerCase() === 'google' || p.get('gclid') || p.get('gbraid') || p.get('wbraid')) {
+      sessionStorage.setItem(KEY, 'google');
+    }
+    if (sessionStorage.getItem(KEY) !== 'google') return;
+  } catch (e) { return; }
+  function ajustar(a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname !== 'wa.me' && u.hostname !== 'api.whatsapp.com') return;
+      u.searchParams.delete('text');
+      var resto = u.searchParams.toString();
+      u.search = '?' + (resto ? resto + '&' : '') + 'text=' + encodeURIComponent(MSG_GOOGLE);
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(ajustar);
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (a) ajustar(a);
+  }, true);
+})();
+</script>
 <!--/email_off--></body>
 </html>
