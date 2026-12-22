@@ -151,6 +151,27 @@
     });
   });
 
+  /* ---------- palavras que acendem com a rolagem (Sobre a Dra.) ---------- */
+  var acW = [].slice.call(document.querySelectorAll('.acende .w'));
+  if (acW.length) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) acW.forEach(function (w) { w.classList.add('on'); });
+    else {
+      var acBox = acW[0].closest('.acende'), acTick = false;
+      var acRun = function () {
+        acTick = false;
+        var r = acBox.getBoundingClientRect(), vh = innerHeight;
+        // começa quando o bloco entra pela parte de baixo e termina perto do meio da tela
+        var p = (vh * 0.92 - r.top) / (vh * 0.5);
+        p = Math.max(0, Math.min(1, p));
+        var n = Math.round(p * acW.length);
+        acW.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+      };
+      addEventListener('scroll', function () { if (!acTick) { acTick = true; requestAnimationFrame(acRun); } }, { passive: true });
+      addEventListener('resize', acRun);
+      acRun();
+    }
+  }
+
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 })();
