@@ -109,7 +109,7 @@
       setTimeout(function () { doc.classList.remove('intro-on', 'intro-go'); var it = document.querySelector('.intro'); if (it) it.remove(); }, 1600);
     };
     var t0 = performance.now();
-    var pronto = function () { setTimeout(abrir, Math.max(0, 1100 - (performance.now() - t0))); };
+    var pronto = function () { setTimeout(abrir, Math.max(0, 2000 - (performance.now() - t0))); };
     if (document.readyState === 'complete') pronto(); else addEventListener('load', pronto);
     setTimeout(abrir, 2600); /* garantia: não prende a página se algo demorar a carregar */
   }
