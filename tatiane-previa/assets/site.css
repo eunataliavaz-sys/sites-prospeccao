@@ -444,8 +444,8 @@ p{max-width:68ch}
 .tl .ok svg{width:22px;height:22px}
 
 .final{background:var(--night);isolation:isolate;overflow:hidden}
-.final::before{content:"";position:absolute;inset:-12px;z-index:-1;background:url(fotos/estante-luz-dourada.webp) center 18%/cover no-repeat;filter:blur(3px) saturate(.9)}
-.final::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 55% at 38% 22%,rgba(240,206,134,.42),transparent 70%),radial-gradient(60% 60% at 50% 60%,rgba(201,164,92,.18),transparent 75%),linear-gradient(160deg,oklch(38.5% .047 185.1 / .7),oklch(29% .035 185 / .82))}
+.final::before{content:"";position:absolute;inset:-12px;z-index:-1;background:url(fotos/escritorio-sala-reuniao.webp) center 45%/cover no-repeat;filter:blur(1.5px) saturate(.9)}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 60% at 12% 30%,rgba(240,206,134,.45),transparent 70%),radial-gradient(60% 60% at 50% 60%,rgba(201,164,92,.18),transparent 75%),linear-gradient(160deg,oklch(38.5% .047 185.1 / .6),oklch(29% .035 185 / .76))}
 .final>.wrap{position:relative;z-index:1}
 .final h2{text-shadow:0 2px 24px oklch(29% .035 185 / .6)}
 
