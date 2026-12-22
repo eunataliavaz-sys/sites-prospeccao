@@ -73,7 +73,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.reveal,.stagger').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.reveal,.stagger,.from-r').forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- passo a passo: linha preenchida pela rolagem ---------- */
@@ -99,6 +99,56 @@
     addEventListener('scroll', prog, { passive: true });
     addEventListener('resize', function () { layout(); prog(); });
     addEventListener('load', function () { layout(); prog(); });
+  });
+
+  /* ---------- abertura (página inicial, uma vez por sessão) ---------- */
+  if (doc.classList.contains('intro-on')) {
+    var abrir = function () {
+      doc.classList.add('intro-go');
+      try { sessionStorage.setItem('tm_intro', '1'); } catch (e) {}
+      setTimeout(function () { doc.classList.remove('intro-on', 'intro-go'); var it = document.querySelector('.intro'); if (it) it.remove(); }, 1600);
+    };
+    var t0 = performance.now();
+    var pronto = function () { setTimeout(abrir, Math.max(0, 1100 - (performance.now() - t0))); };
+    if (document.readyState === 'complete') pronto(); else addEventListener('load', pronto);
+    setTimeout(abrir, 2600); /* garantia: não prende a página se algo demorar a carregar */
+  }
+
+  /* ---------- barras da ANS: uma por vez, com o número subindo do zero ---------- */
+  var fmt = function (v) { return v.toFixed(2).replace('.', ',') + '%'; };
+  document.querySelectorAll('.bars').forEach(function (box) {
+    var bars = [].slice.call(box.querySelectorAll('.bar'));
+    if (reduz || !('IntersectionObserver' in window)) { bars.forEach(function (b) { b.classList.add('on'); }); return; }
+    bars.forEach(function (b) { var el = b.querySelector('b'); if (el) el.textContent = fmt(0); });
+    var run = function () {
+      bars.forEach(function (b, k) {
+        setTimeout(function () {
+          b.classList.add('on');
+          var el = b.querySelector('b'), alvo = parseFloat(el.getAttribute('data-v')), ini = performance.now(), dur = 600;
+          (function passo(t) {
+            var p = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(alvo * e);
+            if (p < 1) requestAnimationFrame(passo); else el.textContent = fmt(alvo);
+          })(ini);
+        }, k * 280);
+      });
+    };
+    var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(run, 250); } }, { threshold: .35 });
+    ob.observe(box);
+  });
+
+  /* ---------- acordeão com fotos (clique; no computador também ao passar o mouse) ---------- */
+  document.querySelectorAll('[data-acc]').forEach(function (acc) {
+    var ps = [].slice.call(acc.querySelectorAll('.acc-p'));
+    var ativa = function (p) {
+      ps.forEach(function (q) { var on = q === p; q.classList.toggle('is-on', on); var t = q.querySelector('.acc-t'); if (t) t.setAttribute('aria-expanded', on); });
+    };
+    var hover = matchMedia('(hover: hover) and (min-width: 901px)').matches;
+    ps.forEach(function (p) {
+      var t = p.querySelector('.acc-t');
+      if (t) t.addEventListener('click', function () { ativa(p); });
+      if (hover) p.addEventListener('mouseenter', function () { ativa(p); });
+    });
   });
 
   var y = document.getElementById('ano');
