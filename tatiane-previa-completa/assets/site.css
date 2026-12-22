@@ -423,3 +423,32 @@ p{max-width:68ch}
 .about-fade{position:relative;align-self:stretch;margin:calc(-1 * clamp(40px,5vw,70px)) 0 calc(-1 * clamp(60px,7vw,90px)) calc(-1 * clamp(0px,3vw,40px))}
 .about-fade img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 12%;opacity:.92;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 98%),linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 50%,transparent 98%),linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%);mask-composite:intersect}
 @media(max-width:860px){.about-f{grid-template-columns:1fr}.about-fade{margin:-20px -22px 0}.about-fade img{min-height:0;aspect-ratio:4/4.4;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 72%,transparent)}}
+
+/* ===== v4 (22/12): brilho dourado nos botões, chamada final com foto, balança no passo a passo, palavras que acendem ===== */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .35s var(--ease),background-color .3s,filter .2s}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skew(-18deg);transition:left .7s cubic-bezier(.21,.47,.32,.98)}
+.btn:hover{transform:translateY(-2px);filter:none;background:oklch(80% .095 84);box-shadow:0 0 0 1px oklch(85% .09 86 / .6),0 0 26px 2px oklch(80% .11 84 / .55),0 16px 36px -12px oklch(78% .12 84 / .7)}
+.btn:hover::after{left:130%}
+@media(prefers-reduced-motion:reduce){.btn::after{display:none}}
+
+.tz-ill{position:relative;isolation:isolate}
+.tz-ill::before{content:"";position:absolute;inset:-40% -18% -30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 52%,rgba(240,206,134,.9) 0%,rgba(222,184,108,.62) 50%,rgba(201,164,92,.28) 78%,rgba(201,164,92,0) 100%);filter:blur(30px)}
+
+.lnk-calc{color:var(--deep);font-size:17px;gap:12px;transition:color .3s}
+.lnk-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--gold);box-shadow:0 10px 22px -12px oklch(29% .035 185 / .8);transition:background .3s,color .3s,box-shadow .3s}
+.lnk-calc .lnk-ic svg{width:24px;height:24px}
+.lnk-calc:hover{color:var(--gold-d)}
+.lnk-calc:hover .lnk-ic{background:var(--gold);color:var(--night);box-shadow:0 0 22px oklch(80% .11 84 / .6)}
+
+.tl .ok{width:36px;height:36px;right:-12px;top:-10px;background:var(--white);color:var(--gold-d);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tl .ok svg{width:22px;height:22px}
+
+.final{background:var(--night);isolation:isolate;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-12px;z-index:-1;background:url(fotos/estante-luz-dourada.webp) center 18%/cover no-repeat;filter:blur(3px) saturate(.9)}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45% 55% at 38% 22%,rgba(240,206,134,.42),transparent 70%),radial-gradient(60% 60% at 50% 60%,rgba(201,164,92,.18),transparent 75%),linear-gradient(160deg,oklch(38.5% .047 185.1 / .7),oklch(29% .035 185 / .82))}
+.final>.wrap{position:relative;z-index:1}
+.final h2{text-shadow:0 2px 24px oklch(29% .035 185 / .6)}
+
+.acende .w{opacity:.2;transition:opacity .45s var(--ease)}
+.acende .w.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.acende .w{opacity:1}}
