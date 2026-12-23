@@ -206,6 +206,25 @@
     layout();
   });
 
+
+  /* entrevista Rede Marazul: trecho mudo na home; depois de alguns segundos aparece o botão para a página de Saúde */
+  document.querySelectorAll(".vid-teaser").forEach(function (a) {
+    var v = a.querySelector("video"), t = null, pronto = function () { a.classList.add("pronto"); };
+    if (reduz || !("IntersectionObserver" in window)) { pronto(); return; }
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; }
+        var p = v.play(); if (p && p.catch) p.catch(pronto);
+        if (!t && !a.classList.contains("pronto")) t = setTimeout(pronto, 6000);
+      } else { v.pause(); }
+    }, { threshold: .4 }).observe(a);
+  });
+
+  document.querySelectorAll(".vid-player").forEach(function (w) {
+    var v = w.querySelector("video"), b = w.querySelector(".vid-play-big");
+    if (b) b.addEventListener("click", function () { v.play(); });
+    v.addEventListener("play", function () { w.classList.add("tocando"); });
+  });
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 })();
