@@ -714,3 +714,4 @@ p{max-width:68ch}
 .split>.laws .law p{grid-column:1/-1;font-size:15.5px;line-height:1.55;margin:0}
 .split:has(>.laws) .side{margin-bottom:clamp(26px,3vw,36px)}
 @media(max-width:820px){.split>.laws .law{padding:22px 4px}}
+.ac-foto{object-position:50% 30%}
