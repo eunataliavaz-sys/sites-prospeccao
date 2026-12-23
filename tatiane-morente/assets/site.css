@@ -532,3 +532,16 @@ p{max-width:68ch}
 .vid-play-big{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);border:0;cursor:pointer;padding:0;transition:opacity .4s var(--ease)}
 .vid-play-big:hover{filter:brightness(1.08)}
 .vid-player.tocando .vid-play-big{opacity:0;pointer-events:none}
+
+/* ===== v7 (23/12): frascos divididos nos dois cantos do vídeo, menos brilho; botões embaixo do vídeo no celular ===== */
+.tz-frascos{filter:brightness(.8) contrast(.94) saturate(.85) drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.tz-frascos-3{left:4%;right:auto;width:37%}
+.tz-frascos-2{left:auto;right:0;width:24.4%}
+.tz-media::before{opacity:.75}
+.tz-cta-mob{display:none}
+@media(max-width:900px){
+  .tz-frascos-3{left:2%;width:37%}
+  .tz-frascos-2{right:2%;width:24.4%}
+  .tz-cta-txt{display:none}
+  .tz-cta-mob{display:flex;justify-content:center;margin-top:28px}
+}
