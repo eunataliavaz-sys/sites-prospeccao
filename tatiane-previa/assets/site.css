@@ -545,3 +545,13 @@ p{max-width:68ch}
   .tz-cta-txt{display:none}
   .tz-cta-mob{display:flex;justify-content:center;margin-top:28px}
 }
+
+/* ===== v8 (24/12): só os 2 frascos (canto direito), vídeo mais perto do texto ===== */
+.tz-media{justify-self:start;width:min(410px,100%);justify-items:start;margin-left:6%}
+.vid-teaser{width:280px;max-width:72%;margin:0}
+.tz-frascos-2{left:auto;right:0;width:37%}
+@media(max-width:900px){
+  .tz-media{justify-self:center;margin-left:0;width:min(400px,100%)}
+  .vid-teaser{width:280px;max-width:72%}
+  .tz-frascos-2{right:0;width:37%}
+}
