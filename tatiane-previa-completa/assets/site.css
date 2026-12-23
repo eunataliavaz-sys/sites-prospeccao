@@ -923,3 +923,10 @@ p{max-width:68ch}
 .card.card-dest .lnk{color:var(--gold)}
 .card.card-dest:hover{border-color:var(--gold)}
 .pz.vencido .pz-num{font-size:44px}
+/* v23/12 o: cards compactos nas grades de 5 e 6 */
+.grid.n5 .card,.grid.n6 .card{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-content:start;padding:22px 22px 20px}
+.grid.n5 .card .ic,.grid.n6 .card .ic{grid-row:1/span 3;width:44px;height:44px;border-radius:12px;margin:0}
+.grid.n5 .card .ic svg,.grid.n6 .card .ic svg{width:22px;height:22px}
+.grid.n5 .card h3,.grid.n6 .card h3{font-size:21px;line-height:1.2;margin:4px 0 6px}
+.grid.n5 .card p,.grid.n6 .card p{font-size:15px;line-height:1.5}
+.grid.n5 .card .lnk,.grid.n6 .card .lnk{margin-top:10px}
