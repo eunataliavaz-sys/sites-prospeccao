@@ -152,26 +152,17 @@
     });
   });
 
-  /* ---------- Sobre a Dra.: o arco sobe sobre a seção de cima e o texto acende palavra a palavra ---------- */
+  /* ---------- Sobre a Dra.: o texto acende palavra a palavra ---------- */
   var acW = [].slice.call(document.querySelectorAll('.acende .w'));
   var acFim = document.querySelector('.acende-fim');
-  var sobe = document.querySelector('.portal-host.sobe');
-  var sobeP = sobe && sobe.querySelector('.portal');
   if (reduz) {
     acW.forEach(function (w) { w.classList.add('on'); });
     if (acFim) acFim.classList.add('on');
-  } else if (acW.length || sobeP) {
+  } else if (acW.length) {
     var acIni = acW.length && acW[0].closest('.acende'), acUlt = acW.length && acW[acW.length - 1].closest('.acende'), acTick = false;
     var acRun = function () {
       acTick = false;
       var vh = innerHeight;
-      if (sobeP) {
-        /* começa 200px abaixo e sobe até a posição final (sobrepondo a seção de cima) */
-        var q = (vh - sobe.getBoundingClientRect().top) / (vh * 0.6);
-        q = Math.max(0, Math.min(1, q));
-        var e = 1 - Math.pow(1 - q, 2);
-        sobeP.style.transform = q >= 1 ? '' : 'translateY(' + ((1 - e) * 200).toFixed(1) + 'px)';
-      }
       if (acW.length) {
         var t0 = acIni.getBoundingClientRect().top, t1 = acUlt.getBoundingClientRect().bottom;
         /* começa quando o nome entra na tela e termina quando o fim do texto chega ao meio da tela */
@@ -186,6 +177,34 @@
     addEventListener('resize', acRun);
     acRun();
   }
+
+  /* ---------- transição com rolagem entre pares de seções (.stack), como no site da Natalia Vaz:
+     a primeira fica presa, encolhe e inclina; a segunda sobe por cima ---------- */
+  if (!reduz) document.querySelectorAll('.stack').forEach(function (stack) {
+    var pin = stack.firstElementChild, next = stack.lastElementChild;
+    if (!pin || !next || pin === next) return;
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); }, tk = false;
+    var update = function () {
+      var start = Math.min(pin.offsetHeight, innerHeight);
+      var p = clamp(1 - next.getBoundingClientRect().top / start, 0, 1);
+      pin.style.transform = p > 0 ? 'scale(' + (1 - 0.2 * p) + ') rotate(' + (-5 * p) + 'deg)' : '';
+      pin.style.borderRadius = p > 0 ? Math.round(40 * p) + 'px' : '';
+      pin.style.boxShadow = p > 0 ? '0 0 0 1px rgba(201,164,92,' + (0.25 * p).toFixed(3) + '), 0 40px 80px -30px rgba(0,0,0,' + (0.8 * p).toFixed(2) + ')' : '';
+      next.style.transform = p < 1 ? 'scale(' + (0.8 + 0.2 * p) + ') rotate(' + (5 * (1 - p)) + 'deg)' : '';
+    };
+    /* a seção presa pode ser mais alta que a tela: só prende quando o final dela chega ao pé da tela */
+    var layout = function () {
+      var hh = pin.offsetHeight, vh = innerHeight;
+      pin.style.top = Math.min(0, vh - hh) + 'px';
+      pin.style.transformOrigin = '50% ' + Math.max(hh - vh / 2, hh / 2) + 'px';
+      update();
+    };
+    addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(function () { update(); tk = false; }); } }, { passive: true });
+    var lastW = innerWidth;
+    addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } else update(); });
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(pin);
+    layout();
+  });
 
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
