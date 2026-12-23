@@ -74,12 +74,13 @@
       '<div class="cbars"><div class="cbar op"><b><span>Você paga hoje</span><span>' + brl(va) + '</span></b><i style="width:' + (va / mxv * 100) + '%"></i></div>' +
       '<div class="cbar"><b><span>Pelos índices da ANS' + (fxp ? ' + faixa etária' : '') + '</span><span>' + brl(ref) + '</span></b><i style="width:' + (ref / mxv * 100) + '%"></i></div></div>' +
       '<div class="big"><div><strong>' + brl(Math.max(dif, 0)) + '</strong><small>a mais por mês</small></div><div><strong>' + pct(opTot) + '</strong><small>aumento total cobrado</small></div><div><strong>' + pct(ansTot) + '</strong><small>aumento pelo parâmetro ANS</small></div></div>' +
+      waLink(msg) +
+      '<details class="exp"><summary>Entenda o resultado</summary>' +
       (dif > 0 && est > 0 ? '<p>Estimativa do que pode ter sido pago a mais nos últimos 3 anos: <b>' + brl(est) + '</b>, sem correção e juros. É um cálculo aproximado: o valor exato sai dos boletos, mês a mês.</p>' : '') +
       '<ul><li>' + notes + '</li>' +
       (y < 1999 ? '<li>Contratos anteriores a 1999 e não adaptados seguem regras próprias. O índice da ANS serve aqui como referência, não como teto automático.</li>' : '') +
       (rows.some(function (r) { return r.c == 2020 || r.c == 2021; }) ? '<li>Os anos de 2020 e 2021 tiveram suspensão e parcelamento de reajustes por causa da pandemia. Parte do aumento cobrado em 2021 pode ser esse parcelamento.</li>' : '') +
-      '<li>Aumentos por inclusão de dependentes ou troca de produto não entram neste cálculo.</li></ul>' +
-      waLink(msg) +
+      '<li>Aumentos por inclusão de dependentes ou troca de produto não entram neste cálculo.</li></ul></details>' +
       '<details><summary>Ver os ' + n + ' reajustes considerados</summary><div class="scroll"><table><thead><tr><th>Aniversário</th><th>Índice ANS</th><th>Acumulado</th></tr></thead><tbody>' +
       (rows.map(function (r) { return '<tr><td>' + r.d + '</td><td>' + pct(r.v) + '</td><td>' + pct(r.acc) + '</td></tr>'; }).join('') || '<tr><td colspan="3">O contrato ainda não completou um ano.</td></tr>') +
       '</tbody></table></div></details>';

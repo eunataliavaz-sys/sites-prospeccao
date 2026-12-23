@@ -803,7 +803,6 @@ p{max-width:68ch}
 .chk-msg{min-height:3.2em;font-size:16px;color:var(--ink);transition:opacity .3s}
 .chk-msg.troca{opacity:0}
 .chk-wa{margin-top:18px}
-.chk:not(.cheio) .chk-wa{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
 .chk.cheio .chk-wa{animation:brilhoRespira 2.6s ease-in-out infinite}
 .chk-lista{list-style:none;display:grid;gap:14px}
 .chk-item{display:flex;gap:18px;align-items:flex-start;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 22px;transition:border-color .35s,box-shadow .45s var(--ease),transform .45s var(--ease),background .35s}
@@ -862,9 +861,8 @@ p{max-width:68ch}
 /* Família: cartório ou Justiça */
 .dec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px 70px;align-items:center}
 .dec-lado .lead{margin-top:14px}
-.dec{align-items:start}.dec-lado{position:sticky;top:120px;padding-top:20px}
-@media(max-width:860px){.dec-lado{position:static;padding-top:0}}
-.dec-quadro{background:var(--night);color:var(--bg);border-radius:6px;padding:34px 36px;box-shadow:0 34px 60px -30px rgba(18,40,38,.7);display:grid;gap:22px;min-height:300px;align-content:start;background-image:radial-gradient(120% 90% at 100% 0,color-mix(in oklch,var(--deep) 70%,transparent),transparent 60%)}
+.dec{align-items:start}.dec-lado{padding-top:4px}
+.dec-quadro{background:var(--night);color:var(--bg);border-radius:6px;padding:34px 36px;box-shadow:0 34px 60px -30px rgba(18,40,38,.7);display:grid;gap:22px;min-height:250px;align-content:start;background-image:radial-gradient(120% 90% at 100% 0,color-mix(in oklch,var(--deep) 70%,transparent),transparent 60%)}
 .dec-q{animation:sigEntra .45s var(--ease)}
 .dec-q>p{font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--white);margin-bottom:14px}
 .dec-q.feita>p{font-size:17px;font-family:var(--sans);color:color-mix(in oklch,var(--bg) 70%,transparent)}
@@ -910,3 +908,18 @@ p{max-width:68ch}
 @media(max-width:860px){.pz{grid-template-columns:1fr;gap:26px}.pz-linha{flex-direction:column}}
 
 @media(prefers-reduced-motion:reduce){.fs-painel,.tm-lista li,.dec-q,.dec-res,.dec-fim,.pz-acao{animation:none}.chk.cheio .chk-wa{animation:none}}
+
+/* v23/12 n: grade de cards sem buraco (5 = 3+2, 6 = 3+3) e card em destaque */
+.grid.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.grid.n5>:nth-child(-n+3){grid-column:span 2}
+.grid.n5>:nth-child(n+4){grid-column:span 3}
+.grid.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.grid.n5,.grid.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.n5>*{grid-column:auto!important}.grid.n5>:last-child{grid-column:1/-1!important}}
+@media(max-width:600px){.grid.n5,.grid.n6{grid-template-columns:1fr}}
+.card.card-dest{background:linear-gradient(160deg,var(--deep),var(--night));border-color:color-mix(in oklch,var(--gold) 55%,transparent);box-shadow:0 2px 3px rgba(18,40,38,.16),0 18px 34px -14px rgba(18,40,38,.55)}
+.card.card-dest h3{color:var(--white)}
+.card.card-dest p{color:color-mix(in oklch,var(--bg) 82%,transparent)}
+.card.card-dest .ic{background:color-mix(in oklch,var(--gold) 22%,transparent);color:var(--gold)}
+.card.card-dest .lnk{color:var(--gold)}
+.card.card-dest:hover{border-color:var(--gold)}
+.pz.vencido .pz-num{font-size:44px}
