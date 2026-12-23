@@ -555,3 +555,8 @@ p{max-width:68ch}
   .vid-teaser{width:280px;max-width:72%}
   .tz-frascos-2{right:0;width:37%}
 }
+
+/* ===== v9 (24/12): menu acompanha a seção ===== */
+.nav>a,.nav .dd>button{transition:color .35s var(--ease)}
+.nav>a.ativo:not(.btn),.nav .dd>button.ativo,.dd-m a.ativo{color:var(--gold)}
+.nav.spy>a[aria-current=page]:not(.ativo){color:inherit}
