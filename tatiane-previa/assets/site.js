@@ -120,17 +120,18 @@
     var bars = [].slice.call(box.querySelectorAll('.bar'));
     if (reduz || !('IntersectionObserver' in window)) { bars.forEach(function (b) { b.classList.add('on'); }); return; }
     bars.forEach(function (b) { var el = b.querySelector('b'); if (el) el.textContent = fmt(0); });
+    var lento = matchMedia("(max-width: 900px)").matches; /* no celular, mais devagar */
     var run = function () {
       bars.forEach(function (b, k) {
         setTimeout(function () {
           b.classList.add('on');
-          var el = b.querySelector('b'), alvo = parseFloat(el.getAttribute('data-v')), ini = performance.now(), dur = 600;
+          var el = b.querySelector('b'), alvo = parseFloat(el.getAttribute('data-v')), ini = performance.now(), dur = lento ? 1100 : 600;
           (function passo(t) {
             var p = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - p, 3);
             el.textContent = fmt(alvo * e);
             if (p < 1) requestAnimationFrame(passo); else el.textContent = fmt(alvo);
           })(ini);
-        }, k * 280);
+        }, k * (lento ? 480 : 280));
       });
     };
     var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(run, 250); } }, { threshold: .35 });
@@ -151,25 +152,39 @@
     });
   });
 
-  /* ---------- palavras que acendem com a rolagem (Sobre a Dra.) ---------- */
+  /* ---------- Sobre a Dra.: o arco sobe sobre a seção de cima e o texto acende palavra a palavra ---------- */
   var acW = [].slice.call(document.querySelectorAll('.acende .w'));
-  if (acW.length) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) acW.forEach(function (w) { w.classList.add('on'); });
-    else {
-      var acBox = acW[0].closest('.acende'), acTick = false;
-      var acRun = function () {
-        acTick = false;
-        var r = acBox.getBoundingClientRect(), vh = innerHeight;
-        // começa quando o bloco entra pela parte de baixo e termina perto do meio da tela
-        var p = (vh * 0.92 - r.top) / (vh * 0.5);
+  var acFim = document.querySelector('.acende-fim');
+  var sobe = document.querySelector('.portal-host.sobe');
+  var sobeP = sobe && sobe.querySelector('.portal');
+  if (reduz) {
+    acW.forEach(function (w) { w.classList.add('on'); });
+    if (acFim) acFim.classList.add('on');
+  } else if (acW.length || sobeP) {
+    var acIni = acW.length && acW[0].closest('.acende'), acUlt = acW.length && acW[acW.length - 1].closest('.acende'), acTick = false;
+    var acRun = function () {
+      acTick = false;
+      var vh = innerHeight;
+      if (sobeP) {
+        /* começa 200px abaixo e sobe até a posição final (sobrepondo a seção de cima) */
+        var q = (vh - sobe.getBoundingClientRect().top) / (vh * 0.6);
+        q = Math.max(0, Math.min(1, q));
+        var e = 1 - Math.pow(1 - q, 2);
+        sobeP.style.transform = q >= 1 ? '' : 'translateY(' + ((1 - e) * 200).toFixed(1) + 'px)';
+      }
+      if (acW.length) {
+        var t0 = acIni.getBoundingClientRect().top, t1 = acUlt.getBoundingClientRect().bottom;
+        /* começa quando o nome entra na tela e termina quando o fim do texto chega ao meio da tela */
+        var p = (vh * 0.9 - t0) / ((t1 - t0) + vh * 0.4);
         p = Math.max(0, Math.min(1, p));
         var n = Math.round(p * acW.length);
         acW.forEach(function (w, i) { w.classList.toggle('on', i < n); });
-      };
-      addEventListener('scroll', function () { if (!acTick) { acTick = true; requestAnimationFrame(acRun); } }, { passive: true });
-      addEventListener('resize', acRun);
-      acRun();
-    }
+        if (acFim) acFim.classList.toggle('on', n >= acW.length);
+      }
+    };
+    addEventListener('scroll', function () { if (!acTick) { acTick = true; requestAnimationFrame(acRun); } }, { passive: true });
+    addEventListener('resize', acRun);
+    acRun();
   }
 
   var y = document.getElementById('ano');
