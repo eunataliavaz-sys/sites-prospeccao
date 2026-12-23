@@ -560,3 +560,18 @@ p{max-width:68ch}
 .nav>a,.nav .dd>button{transition:color .35s var(--ease)}
 .nav>a.ativo:not(.btn),.nav .dd>button.ativo,.dd-m a.ativo{color:var(--gold)}
 .nav.spy>a[aria-current=page]:not(.ativo){color:inherit}
+
+/* ===== v10 (24/12): diferenciais antes do Como funciona ===== */
+.difs-head{text-align:center;max-width:640px;margin:0 auto clamp(36px,4vw,52px)}
+.difs-head .k{justify-content:center}
+.difs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dif{position:relative;background:var(--white);border:1px solid oklch(73% .101 81.1 / .28);border-radius:22px;padding:30px 24px 28px;box-shadow:0 2px 4px rgba(18,40,38,.06),0 18px 34px -18px rgba(18,40,38,.28);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.rv-on .dif.reveal{transition-delay:var(--d,0s)}
+.dif:hover{transform:translateY(-5px);border-color:oklch(73% .101 81.1 / .6);box-shadow:0 0 0 1px oklch(73% .101 81.1 / .15),0 24px 40px -18px rgba(18,40,38,.38)}
+.dif::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.dif-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;margin-bottom:18px;color:var(--gold);background:radial-gradient(circle at 35% 30%,oklch(97% .02 85),oklch(92% .04 85));box-shadow:0 0 0 6px oklch(73% .101 81.1 / .1),0 0 22px oklch(73% .101 81.1 / .25)}
+.dif-ic svg{width:26px;height:26px}
+.dif h3{font-size:clamp(20px,1.9vw,23px);line-height:1.2;margin-bottom:10px}
+.dif p{color:var(--muted);font-size:15.5px;line-height:1.55}
+@media(max-width:1000px){.difs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.difs{grid-template-columns:1fr;gap:16px}.dif{padding:24px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}.dif-ic{grid-row:span 2;margin:0;width:50px;height:50px}.dif h3{margin-bottom:6px}}
