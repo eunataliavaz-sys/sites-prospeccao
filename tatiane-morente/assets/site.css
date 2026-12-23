@@ -645,45 +645,22 @@ p{max-width:68ch}
 .hero-banner+section{padding-top:clamp(110px,10vw,140px)}
 @media(max-width:860px){.hero-banner{padding:200px 0 96px}.hero-banner .trust{flex-direction:column;align-items:center}.hb-placa{padding:16px 20px}.hb-placa::before,.hb-placa::after{display:none}}
 
-/* v23/12: logo em destaque = placa clara pendurada no topo; volta ao normal na barra flutuante */
-.hd .brand{transition:padding .45s var(--ease),background-color .45s,box-shadow .45s,color .45s}
-.hd:not(.solid) .brand{align-self:flex-start;flex-direction:column;gap:10px;text-align:center;padding:20px 24px 18px;background:var(--bg);color:var(--deep);border:1px solid color-mix(in oklch,var(--gold) 60%,transparent);border-top:0;border-radius:0 0 6px 6px;box-shadow:0 24px 44px -24px rgba(0,0,0,.55);font-size:14px}
-.hd:not(.solid) .brand img{height:66px}
-@media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 12px;gap:7px;font-size:11.5px}.hd:not(.solid) .brand img{height:46px}}
-@media(min-width:861px){.hero-full{padding-top:196px}}
-
-/* v23/12 b: placa do logo igual à abertura do site (verde escuro, brilho e círculo dourado) */
+/* v23/12 e: logo em destaque = placa verde em pé pendurada no menu (borda dourada só nas laterais e embaixo),
+   com sombra em camadas (3D). Ao rolar, a placa encolhe e sobe em direção à barra enquanto a logo deitada aparece no lugar. */
 .brand small{display:block;font-size:inherit;letter-spacing:inherit}
-.brand-ring{display:grid;place-items:center;position:relative}
-.brand-ring svg{display:none}
-.hd:not(.solid) .brand{background:radial-gradient(70% 55% at 50% 34%,oklch(73% .101 81.1 / .2),transparent 72%),radial-gradient(90% 80% at 50% 40%,var(--deep),var(--night));color:var(--bg);border:1px solid color-mix(in oklch,var(--gold) 50%,transparent);border-top:0;letter-spacing:.2em;font-size:13.5px;padding:22px 26px 20px;gap:14px}
-.hd:not(.solid) .brand small{font-size:9.5px;letter-spacing:.5em;color:var(--gold);margin-top:6px}
-.hd:not(.solid) .brand-ring{width:94px;height:94px}
-.hd:not(.solid) .brand-ring svg{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.hd:not(.solid) .brand-ring circle{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:478;stroke-dashoffset:478;animation:introRing 1.3s .3s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 5px oklch(73% .101 81.1 / .55))}
-.hd:not(.solid) .brand-ring img{height:48px}
-.hd:not(.solid) .brand-ring::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,oklch(73% .101 81.1 / .2),transparent 68%)}
-@media(prefers-reduced-motion:reduce){.hd:not(.solid) .brand-ring circle{animation:none;stroke-dashoffset:0}}
-@media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 13px;gap:9px;font-size:10.5px}.hd:not(.solid) .brand small{font-size:8px}.hd:not(.solid) .brand-ring{width:62px;height:62px}.hd:not(.solid) .brand-ring img{height:32px}}
+.brand{transition:opacity .35s var(--ease) .12s}
+.hd:not(.solid) .brand{opacity:0;pointer-events:none;transition:opacity .2s}
+.brand-placa{position:absolute;left:22px;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;text-decoration:none;padding:32px 32px 24px;color:var(--bg);font-family:var(--serif);text-transform:uppercase;font-size:13px;letter-spacing:.22em;line-height:1.25;
+  background:linear-gradient(170deg,oklch(42% .05 184),var(--deep) 30%,var(--night));border:1px solid color-mix(in oklch,var(--gold) 65%,transparent);border-top:0;border-radius:0 0 6px 6px;
+  box-shadow:inset 1px 0 0 oklch(100% 0 0 / .08),inset -1px 0 0 rgba(0,0,0,.25),0 3px 4px rgba(0,0,0,.4),0 12px 16px -4px rgba(0,0,0,.6),0 28px 36px -10px rgba(0,0,0,.7),0 52px 70px -20px rgba(0,0,0,.75);
+  transform-origin:12% 0;transition:transform .5s var(--ease),opacity .3s var(--ease),visibility 0s}
+.brand-placa img{height:66px;width:auto}
+.brand-placa span span{display:block}
+.brand-placa small{display:block;font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:8px}
+.hd.solid .brand-placa{transform:translate(10px,12px) scale(.32);opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s var(--ease),opacity .32s var(--ease),visibility 0s .5s}
+@media(max-width:860px){.brand-placa{padding:18px 15px 14px;gap:9px;font-size:10px}.brand-placa img{height:40px}.brand-placa small{font-size:7.5px;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.brand-placa,.brand{transition:none}}
 @media(min-width:861px){.hero-full{padding-top:214px}.hero-banner{padding-top:160px}}
-
-/* v23/12 c: placa do logo sem círculo e sem brilho; símbolo maior; quadro dourado completo envolvendo símbolo e nome */
-.hd:not(.solid) .brand{position:relative;background:linear-gradient(160deg,var(--deep),var(--night));border:0;padding:30px 34px 26px;gap:16px;font-size:14px;letter-spacing:.2em;border-radius:0 0 6px 6px}
-.hd:not(.solid) .brand::after{content:"";position:absolute;inset:0 10px 10px;border:1px solid color-mix(in oklch,var(--gold) 75%,transparent);border-radius:3px;pointer-events:none;top:10px}
-.hd:not(.solid) .brand-ring{width:auto;height:auto}
-.hd:not(.solid) .brand-ring svg,.hd:not(.solid) .brand-ring::before{display:none}
-.hd:not(.solid) .brand-ring img{height:78px}
-.hd:not(.solid) .brand small{font-size:10px;letter-spacing:.52em;margin-top:7px}
-@media(max-width:860px){.hd:not(.solid) .brand{padding:20px 20px 17px;gap:10px;font-size:10.5px}.hd:not(.solid) .brand::after{inset:7px}.hd:not(.solid) .brand-ring img{height:48px}.hd:not(.solid) .brand small{font-size:8px}}
-
-/* v23/12 d: placa do logo = borda dourada só nas laterais e embaixo (parece sair do menu), sem quadro interno,
-   retângulo em pé e menor; nome em duas linhas só na placa */
-.hd:not(.solid) .brand{border:1px solid color-mix(in oklch,var(--gold) 65%,transparent);border-top:0;border-radius:0 0 6px 6px;padding:32px 32px 24px;gap:14px;font-size:13px;letter-spacing:.22em;line-height:1.25}
-.hd:not(.solid) .brand::after{display:none}
-.hd:not(.solid) .brand-ring img{height:66px}
-.hd:not(.solid) .brand .n1,.hd:not(.solid) .brand .n2{display:block}
-.hd:not(.solid) .brand small{font-size:9px;letter-spacing:.42em;margin-top:8px}
-@media(max-width:860px){.hd:not(.solid) .brand{padding:18px 15px 14px;gap:9px;font-size:10px}.hd:not(.solid) .brand-ring img{height:40px}.hd:not(.solid) .brand small{font-size:7.5px;margin-top:5px}}
 
 /* abertura: retângulo dourado desenhado em volta (no lugar do círculo), mais rápida */
 .intro-on .intro{animation:introFim 0s 3.2s forwards}
