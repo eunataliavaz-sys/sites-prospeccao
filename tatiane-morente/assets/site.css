@@ -616,3 +616,4 @@ p{max-width:68ch}
 .hd .wrap::before{border-radius:6px}
 .hd.solid .nav{border-radius:6px}
 @media(max-width:900px){.acc-p{border-radius:6px}}
+@media(max-width:900px){.tz-media{justify-items:center}.vid-teaser{width:260px;max-width:68%}.tz-frascos-2{width:27%;right:3%}}
