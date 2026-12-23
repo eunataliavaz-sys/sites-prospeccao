@@ -607,3 +607,12 @@ p{max-width:68ch}
   .dif-n{font-size:38px;margin-bottom:14px}
 }
 @media(min-width:1001px){.dif{padding:26px 28px 28px}.dif-n{font-size:34px;margin-bottom:12px}.dif h3{font-size:21px;margin-bottom:8px}.dif p{font-size:15px;line-height:1.5}}
+
+/* ===== v12 (24/12): cantos discretos como no site publicado (botões 3px, caixas 6px, menu 6px); círculos e arcos mantidos ===== */
+:root{--r:6px}
+.btn,.vid-txt,.pill,.creds span,.area .new,.vid-selo{border-radius:3px}
+.card,.area,.block,.law,.glass,.side-img,.hint,.faq details,.rel a,.ft-alerta,.acc,.vid-teaser,.vid-player,.vid-transc p,.docs li,.dd-m{border-radius:6px}
+.dd-m a,.card .ic,.tl .note,.burger{border-radius:4px}
+.hd .wrap::before{border-radius:6px}
+.hd.solid .nav{border-radius:6px}
+@media(max-width:900px){.acc-p{border-radius:6px}}
