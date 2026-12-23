@@ -459,7 +459,6 @@ p{max-width:68ch}
   .rv-on .from-r{transform:translateX(120px)}
   .bar i{transition-duration:1.1s}
 }
-.portal-host.sobe .portal{will-change:transform}
 .acende-fim span{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .6s var(--ease),transform .7s var(--ease)}
 .acende-fim.on span{opacity:1;transform:none}
 .acende-fim.on span:nth-child(2){transition-delay:.15s}
@@ -467,3 +466,6 @@ p{max-width:68ch}
 .about p.acende .w{opacity:.18}
 .about p.acende .w.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.acende-fim span{opacity:1;transform:none}}
+.stack{position:relative;background:var(--night);overflow:clip}
+.stack>section:first-child{position:sticky;top:0;z-index:1;will-change:transform}
+.stack>:last-child{position:relative;z-index:2;will-change:transform;transform-origin:50% 50vh}
