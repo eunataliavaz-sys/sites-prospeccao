@@ -651,3 +651,18 @@ p{max-width:68ch}
 .hd:not(.solid) .brand img{height:66px}
 @media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 12px;gap:7px;font-size:11.5px}.hd:not(.solid) .brand img{height:46px}}
 @media(min-width:861px){.hero-full{padding-top:196px}}
+
+/* v23/12 b: placa do logo igual à abertura do site (verde escuro, brilho e círculo dourado) */
+.brand small{display:block;font-size:inherit;letter-spacing:inherit}
+.brand-ring{display:grid;place-items:center;position:relative}
+.brand-ring svg{display:none}
+.hd:not(.solid) .brand{background:radial-gradient(70% 55% at 50% 34%,oklch(73% .101 81.1 / .2),transparent 72%),radial-gradient(90% 80% at 50% 40%,var(--deep),var(--night));color:var(--bg);border:1px solid color-mix(in oklch,var(--gold) 50%,transparent);border-top:0;letter-spacing:.2em;font-size:13.5px;padding:22px 26px 20px;gap:14px}
+.hd:not(.solid) .brand small{font-size:9.5px;letter-spacing:.5em;color:var(--gold);margin-top:6px}
+.hd:not(.solid) .brand-ring{width:94px;height:94px}
+.hd:not(.solid) .brand-ring svg{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.hd:not(.solid) .brand-ring circle{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:478;stroke-dashoffset:478;animation:introRing 1.3s .3s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 5px oklch(73% .101 81.1 / .55))}
+.hd:not(.solid) .brand-ring img{height:48px}
+.hd:not(.solid) .brand-ring::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,oklch(73% .101 81.1 / .2),transparent 68%)}
+@media(prefers-reduced-motion:reduce){.hd:not(.solid) .brand-ring circle{animation:none;stroke-dashoffset:0}}
+@media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 13px;gap:9px;font-size:10.5px}.hd:not(.solid) .brand small{font-size:8px}.hd:not(.solid) .brand-ring{width:62px;height:62px}.hd:not(.solid) .brand-ring img{height:32px}}
+@media(min-width:861px){.hero-full{padding-top:214px}.hero-banner{padding-top:160px}}
