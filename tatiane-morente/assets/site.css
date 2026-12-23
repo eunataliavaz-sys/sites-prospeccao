@@ -646,15 +646,16 @@ p{max-width:68ch}
 @media(max-width:860px){.hero-banner{padding:200px 0 96px}.hero-banner .trust{flex-direction:column;align-items:center}.hb-placa{padding:16px 20px}.hb-placa::before,.hb-placa::after{display:none}}
 
 /* v23/12 f: logo em destaque = a própria logo vira placa verde em pé no topo (borda dourada só nas laterais e embaixo),
-   nome numa linha só; ao rolar volta a ser a logo deitada da barra (transição da v23/12 d). Sombra suave. */
+   nome em duas linhas só na placa (aprovado 23/12); ao rolar volta a ser a logo deitada da barra (transição da v23/12 d). Sombra suave. */
 .brand small{display:block;font-size:inherit;letter-spacing:inherit}
 .hd .brand{transition:padding .45s var(--ease),box-shadow .45s,color .45s}
-.hd:not(.solid) .brand{align-self:flex-start;flex-direction:column;gap:14px;text-align:center;padding:32px 30px 24px;color:var(--bg);font-size:12.5px;letter-spacing:.22em;line-height:1.25;
+.hd:not(.solid) .brand{align-self:flex-start;flex-direction:column;gap:14px;text-align:center;padding:32px 32px 24px;color:var(--bg);font-size:13px;letter-spacing:.22em;line-height:1.25;
   background:linear-gradient(170deg,oklch(40% .05 184),var(--deep) 35%,var(--night));border:1px solid color-mix(in oklch,var(--gold) 65%,transparent);border-top:0;border-radius:0 0 6px 6px;
   box-shadow:inset 1px 0 0 oklch(100% 0 0 / .07),0 2px 4px rgba(0,0,0,.16),0 12px 22px -10px rgba(0,0,0,.3),0 26px 40px -24px rgba(0,0,0,.3)}
 .hd:not(.solid) .brand img{height:66px}
+.hd:not(.solid) .brand .n1,.hd:not(.solid) .brand .n2{display:block}
 .hd:not(.solid) .brand small{font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:8px}
-@media(max-width:860px){.hd:not(.solid) .brand{padding:18px 16px 14px;gap:9px;font-size:9.5px}.hd:not(.solid) .brand img{height:40px}.hd:not(.solid) .brand small{font-size:7.5px;margin-top:5px}}
+@media(max-width:860px){.hd:not(.solid) .brand{padding:18px 15px 14px;gap:9px;font-size:10px}.hd:not(.solid) .brand img{height:40px}.hd:not(.solid) .brand small{font-size:7.5px;margin-top:5px}}
 @media(min-width:861px){.hero-full{padding-top:214px}.hero-banner{padding-top:160px}}
 
 /* abertura: retângulo dourado desenhado em volta (no lugar do círculo), mais rápida */
