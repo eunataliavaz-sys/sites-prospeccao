@@ -626,3 +626,28 @@ p{max-width:68ch}
 .rv-card cite{padding-top:16px;border-top:1px solid var(--line);gap:12px;font-weight:600;color:var(--deep);line-height:1.3}
 .rv-card cite small{font-weight:400;font-size:13.5px}
 .rv-card .g{width:22px;height:22px;border-radius:0;background:none;flex:none}
+
+/* v23/12: hero das páginas internas = foto da área no fundo todo, texto no centro, placa com o nome da área */
+.hero-banner{padding:146px 0 88px;text-align:center;overflow:visible;z-index:3;min-height:0}
+.hero-banner::before{display:none}
+.hb-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--night)}
+.hb-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.hb-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,oklch(29% .035 185 / .82) 0%,oklch(29% .035 185 / .66) 45%,oklch(29% .035 185 / .86) 100%)}
+.hb-txt{max-width:860px}
+.hero-banner h1{max-width:22ch;margin:0 auto;font-size:clamp(34px,4.6vw,54px)}
+.hero-banner .lead{margin:20px auto 30px;max-width:60ch}
+.hero-banner .hero-ctas,.hero-banner .trust{justify-content:center}
+.hero-banner .trust{margin-top:24px}
+.hb-placa{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);margin:0;z-index:4;width:min(calc(100% - 36px),620px);background:linear-gradient(160deg,var(--deep),var(--night));border:1px solid color-mix(in oklch,var(--gold) 70%,transparent);border-radius:6px;padding:22px 30px;box-shadow:0 26px 50px -26px rgba(0,0,0,.6);text-align:center}
+.hb-placa span{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,44px);line-height:1.1;color:var(--white)}
+.hb-placa::before,.hb-placa::after{content:"";position:absolute;top:50%;width:26px;height:1px;background:var(--gold)}
+.hb-placa::before{left:-1px;transform:translateX(-100%)}.hb-placa::after{right:-1px;transform:translateX(100%)}
+.hero-banner+section{padding-top:clamp(110px,10vw,140px)}
+@media(max-width:860px){.hero-banner{padding:200px 0 96px}.hero-banner .trust{flex-direction:column;align-items:center}.hb-placa{padding:16px 20px}.hb-placa::before,.hb-placa::after{display:none}}
+
+/* v23/12: logo em destaque = placa clara pendurada no topo; volta ao normal na barra flutuante */
+.hd .brand{transition:padding .45s var(--ease),background-color .45s,box-shadow .45s,color .45s}
+.hd:not(.solid) .brand{align-self:flex-start;flex-direction:column;gap:10px;text-align:center;padding:20px 24px 18px;background:var(--bg);color:var(--deep);border:1px solid color-mix(in oklch,var(--gold) 60%,transparent);border-top:0;border-radius:0 0 6px 6px;box-shadow:0 24px 44px -24px rgba(0,0,0,.55);font-size:14px}
+.hd:not(.solid) .brand img{height:66px}
+@media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 12px;gap:7px;font-size:11.5px}.hd:not(.solid) .brand img{height:46px}}
+@media(min-width:861px){.hero-full{padding-top:196px}}
