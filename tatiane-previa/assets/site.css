@@ -707,3 +707,10 @@ p{max-width:68ch}
 @media(max-width:820px){.split>.laws .law:not(:last-child){border-right:0;border-bottom:1px solid oklch(73% .101 81.1 / .4)}.split>.laws .law{padding:28px 6px}}
 .rv-on .stagger.in>.block.ativo,.rv-on .stagger.in>.block:hover,.blocks>.block.ativo,.blocks>.block:hover{transform:translateY(-6px)}
 .rv-on .stagger.in>.block{transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .7s var(--ease)}
+/* v23/12 i: "O que diz a lei" mais baixo: § ao lado do título da lei, menos respiro */
+.split>.laws .law{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;padding:24px 28px 26px}
+.split>.laws .law .sym{font-size:30px;margin:0;line-height:1}
+.split>.laws .law strong{font-size:clamp(19px,1.7vw,21px);margin-bottom:6px}
+.split>.laws .law p{grid-column:1/-1;font-size:15.5px;line-height:1.55;margin:0}
+.split:has(>.laws) .side{margin-bottom:clamp(26px,3vw,36px)}
+@media(max-width:820px){.split>.laws .law{padding:22px 4px}}
