@@ -606,3 +606,4 @@ p{max-width:68ch}
   .dif:not(:last-child){border-bottom:1px solid oklch(73% .101 81.1 / .35)}
   .dif-n{font-size:38px;margin-bottom:14px}
 }
+@media(min-width:1001px){.dif{padding:26px 28px 28px}.dif-n{font-size:34px;margin-bottom:12px}.dif h3{font-size:21px;margin-bottom:8px}.dif p{font-size:15px;line-height:1.5}}
