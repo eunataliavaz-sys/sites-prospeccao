@@ -496,3 +496,6 @@ p{max-width:68ch}
 .btn-brilho::after{animation:brilhoPassa 4.8s cubic-bezier(.45,0,.25,1) infinite}
 .btn-brilho:hover,.btn-brilho:hover::after{animation:none}
 @media(prefers-reduced-motion:reduce){.btn-brilho,.btn-brilho::after{animation:none}}
+
+/* sombra de apoio das ampolas: já vem na imagem (tirzepatida-frascos-sombra.webp) */
+.tz-ill img{position:relative;z-index:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28))}
