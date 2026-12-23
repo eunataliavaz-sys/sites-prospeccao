@@ -263,7 +263,7 @@
 
   /* diferenciais: no celular/tablet o bloco no meio da tela fica verde; no desktop é pelo hover (CSS) */
   (function () {
-    var difs = document.querySelectorAll(".dif"); if (!difs.length) return;
+    var difs = document.querySelectorAll(".dif, .block"); if (!difs.length) return; /* v23/12: cards de Servidor Público também */
     var mouse = matchMedia("(hover: hover) and (min-width: 901px)"), atual = null, pend = false;
     function marca() {
       pend = false;
