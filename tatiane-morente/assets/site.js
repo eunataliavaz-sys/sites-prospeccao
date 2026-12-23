@@ -225,6 +225,39 @@
     if (b) b.addEventListener("click", function () { v.play(); });
     v.addEventListener("play", function () { w.classList.add("tocando"); });
   });
+  /* menu: item da seção/página atual em dourado */
+  (function () {
+    var nav = document.getElementById("nav"); if (!nav) return;
+    var dds = nav.querySelectorAll(".dd"), caminho = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+    function botao(i) { return dds[i] && dds[i].querySelector("button"); }
+    dds.forEach(function (d) {
+      d.querySelectorAll(".dd-m a").forEach(function (a) {
+        var p = a.getAttribute("href").replace(/\.html$/, "").replace(/\/$/, "");
+        if (p && (caminho === p || caminho.slice(-p.length) === p)) { a.classList.add("ativo"); d.querySelector("button").classList.add("ativo"); }
+      });
+    });
+    var inicio = nav.querySelector("a[aria-current=page]");
+    var mapa = { topo: inicio, areas: botao(0), servidor: botao(0), tirzepatida: botao(0), calculadora: botao(1), sobre: nav.querySelector("a[href$=\"#sobre\"]"), contato: nav.querySelector("a[href$=\"#contato\"]") };
+    var secoes = Object.keys(mapa).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!document.getElementById("topo") || secoes.length < 3) return;
+    var todas = Array.prototype.slice.call(document.querySelectorAll("section[id], #sobre"));
+    nav.classList.add("spy");
+    var atual = null, pend = false;
+    function marca() {
+      pend = false;
+      var linha = innerHeight * 0.4, ativa = null;
+      todas.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= linha && r.bottom > linha) ativa = s.id; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) ativa = "contato";
+      var el = ativa && mapa[ativa] || null;
+      if (el === atual) return;
+      if (atual) atual.classList.remove("ativo");
+      if (el) el.classList.add("ativo");
+      atual = el;
+    }
+    addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(marca); } }, { passive: true });
+    addEventListener("resize", marca); marca();
+  })();
+
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 })();
