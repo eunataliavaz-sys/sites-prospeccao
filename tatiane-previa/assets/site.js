@@ -288,6 +288,159 @@
     addEventListener("resize", marca); marca();
   })();
 
+  /* ---------- seções-assinatura das páginas internas (HTML em _fonte/assinaturas.js) ---------- */
+  // troca a mensagem de um botão do WhatsApp mantendo a regra de origem (Perfil Google/orgânico têm mensagem própria)
+  function waMsg(a, txt) { if (a) a.href = window.tmWA(mensagem(txt, body.getAttribute('data-assunto') || '')); }
+  // abas acessíveis (setas do teclado), usadas na linha do tempo do PAD e nos temas de Autismo
+  function abas(lista, aoTrocar) {
+    lista.forEach(function (b, i) {
+      b.addEventListener('click', function () { aoTrocar(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        var n = (i + d + lista.length) % lista.length; aoTrocar(n); lista[n].focus();
+      });
+    });
+  }
+  function seleciona(lista, paineis, i) {
+    lista.forEach(function (b, k) { var s = k === i; b.setAttribute('aria-selected', s); b.tabIndex = s ? 0 : -1; paineis[k].hidden = !s; });
+  }
+
+  // PAD: linha do tempo
+  document.querySelectorAll('[data-fases]').forEach(function (el) {
+    var nos = [].slice.call(el.querySelectorAll('.fs-no')), ps = [].slice.call(el.querySelectorAll('.fs-painel'));
+    var linha = el.querySelector('.fs-linha'), bt = el.querySelector('.fs-wa');
+    function vai(i) {
+      seleciona(nos, ps, i);
+      nos.forEach(function (b, k) { b.classList.toggle('feita', k < i); });
+      linha.style.setProperty('--p', i / (nos.length - 1));
+      waMsg(bt, 'Olá, Dra. Tatiane! Estou com um procedimento disciplinar na fase de ' + nos[i].querySelector('.fs-t').textContent + ' e gostaria de orientação.');
+      if (innerWidth < 861) nos[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduz ? 'auto' : 'smooth' });
+    }
+    abas(nos, vai);
+    vai(0);
+  });
+
+  // Redução de jornada: conferência
+  document.querySelectorAll('[data-chk]').forEach(function (el) {
+    var cx = [].slice.call(el.querySelectorAll('input[type=checkbox]'));
+    var num = el.querySelector('.chk-num b'), msg = el.querySelector('.chk-msg'), anel = el.querySelector('.chk-anel');
+    var msgs = JSON.parse(msg.getAttribute('data-msgs')), atual = 0;
+    function conta() {
+      var n = cx.filter(function (c) { return c.checked; }).length, k = n === 0 ? 0 : n < cx.length ? 1 : 2;
+      num.textContent = n; anel.style.setProperty('--p', n / cx.length);
+      el.classList.toggle('cheio', n === cx.length);
+      if (k !== atual) {
+        atual = k; msg.classList.add('troca');
+        setTimeout(function () { msg.textContent = msgs[k]; msg.classList.remove('troca'); }, reduz ? 0 : 250);
+      }
+    }
+    cx.forEach(function (c) { c.addEventListener('change', conta); });
+  });
+
+  // Carga horária: a conversa aparece balão por balão, com "digitando" antes de cada resposta
+  document.querySelectorAll('[data-chat]').forEach(function (el) {
+    if (reduz || !('IntersectionObserver' in window)) return;
+    var bals = [].slice.call(el.querySelectorAll('.bal'));
+    el.classList.add('anima');
+    function mostra(i) {
+      if (i >= bals.length) return;
+      var b = bals[i];
+      if (b.classList.contains('bal-dra')) {
+        b.classList.add('vis', 'dig');
+        setTimeout(function () { b.classList.remove('dig'); setTimeout(function () { mostra(i + 1); }, 650); }, 900);
+      } else { b.classList.add('vis'); setTimeout(function () { mostra(i + 1); }, 550); }
+    }
+    var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(function () { mostra(0); }, 300); } }, { threshold: .3 });
+    ob.observe(el);
+  });
+
+  // Autismo: direitos por tema (abas com indicador dourado que desliza)
+  document.querySelectorAll('[data-temas]').forEach(function (el) {
+    var bts = [].slice.call(el.querySelectorAll('[role=tab]')), ps = [].slice.call(el.querySelectorAll('.tm-painel')), ind = el.querySelector('.tm-ind'), atual = 0;
+    function poe() { var b = bts[atual]; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
+    function vai(i) { atual = i; seleciona(bts, ps, i); poe(); }
+    abas(bts, vai);
+    vai(0);
+    addEventListener('resize', poe);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(poe);
+  });
+
+  // Família: cartório ou Justiça
+  document.querySelectorAll('[data-dec]').forEach(function (el) {
+    var q = {}, r = {}, resp = {};
+    el.querySelectorAll('.dec-q').forEach(function (d) { q[d.getAttribute('data-q')] = d; });
+    el.querySelectorAll('.dec-res').forEach(function (d) { r[d.getAttribute('data-r')] = d; });
+    var fim = el.querySelector('.dec-fim');
+    function mostraRes(k) { Object.keys(r).forEach(function (x) { r[x].hidden = x !== k; }); fim.hidden = !k; }
+    function zera() {
+      resp = {}; mostraRes(null);
+      Object.keys(q).forEach(function (k, i) { q[k].hidden = i > 0; q[k].classList.remove('feita'); q[k].querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); }); });
+    }
+    function proxima() {
+      if (resp.acordo === 'n') return mostraRes('justica');
+      if (!resp.filhos) { q.filhos.hidden = false; return; }
+      if (resp.filhos === 'n') return mostraRes('cartorio');
+      if (!resp.resolvido) { q.resolvido.hidden = false; return; }
+      mostraRes(resp.resolvido === 's' ? 'cartorio2' : 'misto');
+    }
+    Object.keys(q).forEach(function (k, i) {
+      q[k].querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          // mudar uma resposta anterior apaga as seguintes
+          Object.keys(q).slice(i + 1).forEach(function (k2) { delete resp[k2]; q[k2].hidden = true; q[k2].classList.remove('feita'); q[k2].querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); });
+          mostraRes(null);
+          resp[k] = b.getAttribute('data-v');
+          q[k].querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          q[k].classList.add('feita');
+          proxima();
+        });
+      });
+    });
+    el.querySelector('.dec-refaz').addEventListener('click', zera);
+  });
+
+  // Inventário: contagem do prazo de 2 meses (CPC, art. 611)
+  document.querySelectorAll('[data-prazo]').forEach(function (el) {
+    var f = el.querySelector('form'), inp = el.querySelector('input[type=date]'), erro = el.querySelector('.pz-erro');
+    var quadro = el.querySelector('.pz-quadro'), num = el.querySelector('.pz-num'), uni = el.querySelector('.pz-uni');
+    var tit = el.querySelector('.pz-titulo'), txt = el.querySelector('.pz-txt'), acao = el.querySelector('.pz-acao'), anel = el.querySelector('.pz-anel');
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    inp.max = hoje.toISOString().slice(0, 10);
+    var fmt = function (d) { return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+    function conta(fimN) {
+      if (reduz) { num.textContent = fimN; return; }
+      var t0 = null, de = 0;
+      (function passo(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900); num.textContent = Math.round(de + (fimN - de) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); })(performance.now());
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = inp.value; erro.hidden = true;
+      if (!v) { erro.hidden = false; return; }
+      var p = v.split('-'), ob = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (isNaN(ob) || ob > hoje || ob.getFullYear() < 1950) { erro.hidden = false; return; }
+      var lim = new Date(ob); lim.setMonth(lim.getMonth() + 2);
+      if (lim.getDate() !== ob.getDate()) lim.setDate(0); // ex.: 31/12 + 2 meses = último dia de fevereiro
+      var total = Math.round((lim - ob) / 864e5), resta = Math.round((lim - hoje) / 864e5);
+      quadro.classList.remove('novo'); void quadro.offsetWidth; quadro.classList.add('novo');
+      if (resta >= 0) {
+        el.classList.remove('vencido');
+        anel.style.setProperty('--p', Math.max(0.02, resta / total));
+        conta(resta); uni.textContent = resta === 1 ? 'dia restante' : 'dias restantes';
+        tit.textContent = 'Prazo para abrir: até ' + fmt(lim);
+        txt.textContent = resta <= 15 ? 'O prazo está perto do fim. Vale começar a reunir os documentos agora.' : 'Ainda há tempo, e começar cedo evita correria com documentos e com o imposto.';
+      } else {
+        el.classList.add('vencido');
+        anel.style.setProperty('--p', 1);
+        conta(-resta); uni.textContent = -resta === 1 ? 'dia de atraso' : 'dias de atraso';
+        tit.textContent = 'O prazo terminou em ' + fmt(lim);
+        txt.textContent = 'O inventário ainda pode ser feito. O atraso pode ter consequências no imposto, conforme a lei do estado. Vale não deixar para depois.';
+      }
+      acao.hidden = false;
+      waMsg(acao.querySelector('a'), 'Olá, Dra. Tatiane! Preciso abrir um inventário. O falecimento foi em ' + fmt(ob) + ' e gostaria de orientação.');
+    });
+  });
+
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 })();
