@@ -578,3 +578,31 @@ p{max-width:68ch}
 .difs{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1000px){.difs{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.difs{grid-template-columns:1fr}}
+
+/* ===== v11 (24/12): diferenciais em grade com linhas; bloco ativo fica verde (hover no desktop, rolagem no celular) ===== */
+.difs{gap:0;grid-template-columns:repeat(3,1fr);border-top:1px solid oklch(73% .101 81.1 / .35);border-bottom:1px solid oklch(73% .101 81.1 / .35)}
+.dif{background:none;border:0;border-radius:0;box-shadow:none;padding:38px 34px 40px;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.dif:hover{transform:none;box-shadow:none}
+.dif:not(:nth-child(3n)){border-right:1px solid oklch(73% .101 81.1 / .35)}
+.dif:nth-child(-n+3){border-bottom:1px solid oklch(73% .101 81.1 / .35)}
+.dif::before{content:"";position:absolute;inset:0;left:0;right:0;top:0;height:auto;border-radius:0;opacity:1;z-index:-1;background:linear-gradient(160deg,var(--deep),var(--night));transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.dif-n{display:block;font-family:var(--serif,"Cormorant Garamond",serif);font-size:46px;line-height:1;color:var(--gold);font-weight:400;margin-bottom:22px;transition:color .5s var(--ease)}
+.dif h3,.dif p{transition:color .5s var(--ease)}
+.dif.ativo::before{transform:scaleY(1)}
+.dif.ativo h3{color:#f3e2b8}
+.dif.ativo p{color:rgba(246,240,228,.86)}
+.dif.ativo .dif-n{color:#e6c98a}
+@media(hover:hover) and (min-width:901px){.dif:hover::before{transform:scaleY(1)}.dif:hover h3{color:#f3e2b8}.dif:hover p{color:rgba(246,240,228,.86)}.dif:hover .dif-n{color:#e6c98a}}
+@media(max-width:1000px){
+  .difs{grid-template-columns:1fr 1fr}
+  .dif:not(:nth-child(3n)){border-right:0}.dif:nth-child(-n+3){border-bottom:0}
+  .dif:nth-child(odd){border-right:1px solid oklch(73% .101 81.1 / .35)}
+  .dif:nth-child(-n+4){border-bottom:1px solid oklch(73% .101 81.1 / .35)}
+}
+@media(max-width:560px){
+  .difs{grid-template-columns:1fr}
+  .dif{display:block;padding:28px 22px 30px}
+  .dif:nth-child(odd){border-right:0}
+  .dif:not(:last-child){border-bottom:1px solid oklch(73% .101 81.1 / .35)}
+  .dif-n{font-size:38px;margin-bottom:14px}
+}

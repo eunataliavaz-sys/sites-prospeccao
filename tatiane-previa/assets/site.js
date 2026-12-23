@@ -258,6 +258,26 @@
     addEventListener("resize", marca); marca();
   })();
 
+  /* diferenciais: no celular/tablet o bloco no meio da tela fica verde; no desktop é pelo hover (CSS) */
+  (function () {
+    var difs = document.querySelectorAll(".dif"); if (!difs.length) return;
+    var mouse = matchMedia("(hover: hover) and (min-width: 901px)"), atual = null, pend = false;
+    function marca() {
+      pend = false;
+      var el = null;
+      if (!mouse.matches) {
+        var meio = innerHeight * 0.5;
+        difs.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top < meio && r.bottom > meio) el = d; });
+      }
+      if (el === atual) return;
+      if (atual) atual.classList.remove("ativo");
+      if (el) el.classList.add("ativo");
+      atual = el;
+    }
+    addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(marca); } }, { passive: true });
+    addEventListener("resize", marca); marca();
+  })();
+
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 })();
