@@ -91,6 +91,9 @@
       var r = line.getBoundingClientRect(), mark = innerHeight * .62;
       var p = r.height ? (mark - r.top) / r.height : 0;
       p = Math.max(0, Math.min(1, p));
+      /* dentro de .stack: durante a pausa (seção presa) os passos terminam de acender antes da próxima subir */
+      var st = tl.closest('.stack'), pn = st && st.firstElementChild;
+      if (pn && pn._holdFrac) { var hf = Math.min(1, pn._holdFrac() * 1.4); if (hf > 0) p = p + (1 - p) * hf; }
       if (reduz) p = 1;
       fill.style.transform = 'scaleY(' + p + ')';
       items.forEach(function (li, k) { li.classList.toggle('on', p >= k / (items.length - 1) - 0.001 && (mark - r.top) >= -10); });
@@ -187,6 +190,9 @@
     var pin = stack.firstElementChild, next = stack.lastElementChild;
     if (!pin || !next || pin === next) return;
     var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); }, tk = false;
+    /* pausa: a seção fica presa por meia tela antes da próxima começar a subir */
+    var HOLD = 0;
+    pin._holdFrac = function () { if (!HOLD) return 0; var start = Math.min(pin.offsetHeight, innerHeight); return clamp((start + HOLD - next.getBoundingClientRect().top) / HOLD, 0, 1); };
     var update = function () {
       var start = Math.min(pin.offsetHeight, innerHeight);
       var p = clamp(1 - next.getBoundingClientRect().top / start, 0, 1);
@@ -198,6 +204,7 @@
     /* a seção presa pode ser mais alta que a tela: só prende quando o final dela chega ao pé da tela */
     var layout = function () {
       var hh = pin.offsetHeight, vh = innerHeight;
+      HOLD = Math.round(vh * 0.5); next.style.marginTop = HOLD + 'px';
       pin.style.top = Math.min(0, vh - hh) + 'px';
       pin.style.transformOrigin = '50% ' + Math.max(hh - vh / 2, hh / 2) + 'px';
       update();
