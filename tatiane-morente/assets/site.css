@@ -666,3 +666,12 @@ p{max-width:68ch}
 @media(prefers-reduced-motion:reduce){.hd:not(.solid) .brand-ring circle{animation:none;stroke-dashoffset:0}}
 @media(max-width:860px){.hd:not(.solid) .brand{padding:14px 16px 13px;gap:9px;font-size:10.5px}.hd:not(.solid) .brand small{font-size:8px}.hd:not(.solid) .brand-ring{width:62px;height:62px}.hd:not(.solid) .brand-ring img{height:32px}}
 @media(min-width:861px){.hero-full{padding-top:214px}.hero-banner{padding-top:160px}}
+
+/* v23/12 c: placa do logo sem círculo e sem brilho; símbolo maior; quadro dourado completo envolvendo símbolo e nome */
+.hd:not(.solid) .brand{position:relative;background:linear-gradient(160deg,var(--deep),var(--night));border:0;padding:30px 34px 26px;gap:16px;font-size:14px;letter-spacing:.2em;border-radius:0 0 6px 6px}
+.hd:not(.solid) .brand::after{content:"";position:absolute;inset:0 10px 10px;border:1px solid color-mix(in oklch,var(--gold) 75%,transparent);border-radius:3px;pointer-events:none;top:10px}
+.hd:not(.solid) .brand-ring{width:auto;height:auto}
+.hd:not(.solid) .brand-ring svg,.hd:not(.solid) .brand-ring::before{display:none}
+.hd:not(.solid) .brand-ring img{height:78px}
+.hd:not(.solid) .brand small{font-size:10px;letter-spacing:.52em;margin-top:7px}
+@media(max-width:860px){.hd:not(.solid) .brand{padding:20px 20px 17px;gap:10px;font-size:10.5px}.hd:not(.solid) .brand::after{inset:7px}.hd:not(.solid) .brand-ring img{height:48px}.hd:not(.solid) .brand small{font-size:8px}}
