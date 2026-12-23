@@ -432,11 +432,12 @@
       } else {
         el.classList.add('vencido');
         anel.style.setProperty('--p', 1);
-        conta(-resta); uni.textContent = -resta === 1 ? 'dia de atraso' : 'dias de atraso';
-        tit.textContent = 'O prazo terminou em ' + fmt(lim);
-        txt.textContent = 'O inventário ainda pode ser feito. O atraso pode ter consequências no imposto, conforme a lei do estado. Vale não deixar para depois.';
+        num.textContent = 'Ainda'; uni.textContent = 'é possível fazer';
+        tit.textContent = 'O inventário ainda pode ser aberto';
+        txt.textContent = 'O prazo inicial era ' + fmt(lim) + '. O atraso pode ter consequências no imposto, conforme a lei do estado. Na conversa eu explico como fica o seu caso e o que fazer agora.';
       }
       acao.hidden = false;
+      acao.querySelector('a').lastChild.textContent = resta >= 0 ? 'Quero começar o inventário' : 'Quero regularizar o inventário';
       waMsg(acao.querySelector('a'), 'Olá, Dra. Tatiane! Preciso abrir um inventário. O falecimento foi em ' + fmt(ob) + ' e gostaria de orientação.');
     });
   });
