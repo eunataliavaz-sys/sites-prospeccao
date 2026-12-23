@@ -483,7 +483,8 @@ p{max-width:68ch}
 @media(prefers-reduced-motion:reduce){.area .beam{display:none}}
 
 /* sombra natural em camadas nos cards de áreas (descola do fundo, efeito 3D) */
-.area{box-shadow:0 1px 2px rgba(18,50,47,.08),0 4px 10px -2px rgba(18,50,47,.12),0 14px 28px -10px rgba(18,50,47,.24),0 30px 56px -24px rgba(18,50,47,.3)}
+.area{box-shadow:0 2px 3px rgba(18,40,38,.16),0 10px 16px -4px rgba(18,40,38,.32),0 22px 30px -8px rgba(18,40,38,.48),0 38px 46px -16px rgba(18,40,38,.55)}
+.areas{row-gap:34px;column-gap:22px}
 .rv-on .stagger>.area,.area{transition:opacity .7s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease)}
-.areas .area:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(18,50,47,.08),0 8px 16px -4px rgba(18,50,47,.14),0 22px 40px -12px rgba(18,50,47,.28),0 44px 70px -28px rgba(18,50,47,.36)}
+.areas .area:hover{transform:translateY(-6px);box-shadow:0 3px 5px rgba(18,40,38,.14),0 14px 22px -6px rgba(18,40,38,.3),0 30px 42px -12px rgba(18,40,38,.46),0 52px 64px -24px rgba(18,40,38,.55)}
 .rv-on .stagger.in>.area:hover{transition-delay:0s}
