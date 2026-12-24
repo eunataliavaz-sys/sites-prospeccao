@@ -141,6 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .cols span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;margin-bottom:3px}
 .yrs{display:flex;gap:4px;margin-top:6px}
 .yrs span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.calc-aviso{margin:24px auto 0;max-width:760px;font-size:14px;line-height:1.6;color:var(--muted);text-align:center;text-wrap:balance}
 @media(max-width:700px){.cols span,.yrs span:nth-child(odd){display:none}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de reajuste de plano de saúde","url":"https://tatianemorenteadv.com.br/saude/calculadora-reajuste","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"provider":{"@type":"LegalService","name":"Tatiane Morente Advocacia","url":"https://tatianemorenteadv.com.br/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A calculadora guarda os meus dados?","acceptedAnswer":{"@type":"Answer","text":"Não. O cálculo é feito no seu próprio aparelho e nada do que você digita é enviado ou armazenado."}},{"@type":"Question","name":"O resultado já mostra que o reajuste é ilegal?","acceptedAnswer":{"@type":"Answer","text":"Não. É uma simulação com os dados informados. Ela aponta indícios, mas a conclusão depende da análise do contrato, dos boletos e do tipo de plano."}},{"@type":"Question","name":"Quanto tempo tenho para pedir a devolução do que paguei a mais?","acceptedAnswer":{"@type":"Answer","text":"O STJ fixou o prazo de 3 anos para pedir a devolução de valores pagos com base em cláusula de reajuste considerada nula (Tema 610). Por isso, vale não deixar para depois."}},{"@type":"Question","name":"Meu plano é coletivo. A calculadora serve para mim?","acceptedAnswer":{"@type":"Answer","text":"Sim, como referência. Nos coletivos a ANS não fixa teto, mas a operadora precisa justificar o reajuste. A calculadora compara o aumento com os índices dos planos individuais."}}]}</script>
@@ -244,11 +245,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <div class="fim"><label class="chk"><input id="okF" type="checkbox" checked>Entendo que é uma simulação, não um parecer jurídico.</label>
           <button class="go" id="goF" type="submit">Verificar reajuste por idade</button></div>
         </form>
-        <p class="hint2" style="margin-top:12px;text-align:center">Nada do que você digita é enviado ou armazenado.</p>
       </div>
       <div class="panel res" id="res" hidden></div>
       <div class="calc-load" role="status"><span class="calc-logo" aria-hidden="true"><img src="/assets/simbolo-tatiane-morente.png" alt="" width="226" height="256"><img src="/assets/simbolo-tatiane-morente.png" alt="" width="226" height="256"></span><p id="calcTxt"></p></div>
     </div>
+    <p class="calc-aviso">Esta calculadora tem caráter informativo e educativo. O resultado é uma simulação com os dados informados e não substitui a análise do contrato e dos boletos por um advogado. Nenhum dado digitado é enviado ou armazenado.</p>
   </div>
   <svg class="dv" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--surface)" d="M0 59.6C380 89.6 820 26 1200 50V100H0Z"/><path class="gl" d="M0 47.6C380 77.6 820 14 1200 38"/></svg>
 </section>
@@ -265,7 +266,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="wrap">
     <div class="head one reveal"><div><p class="k">Perguntas frequentes</p><h2>Dúvidas sobre a calculadora</h2></div></div>
     <div class="faq"><details><summary>A calculadora guarda os meus dados?</summary><p>Não. O cálculo é feito no seu próprio aparelho e nada do que você digita é enviado ou armazenado.</p></details><details><summary>O resultado já mostra que o reajuste é ilegal?</summary><p>Não. É uma simulação com os dados informados. Ela aponta indícios, mas a conclusão depende da análise do contrato, dos boletos e do tipo de plano.</p></details><details><summary>Quanto tempo tenho para pedir a devolução do que paguei a mais?</summary><p>O STJ fixou o prazo de 3 anos para pedir a devolução de valores pagos com base em cláusula de reajuste considerada nula (Tema 610). Por isso, vale não deixar para depois.</p></details><details><summary>Meu plano é coletivo. A calculadora serve para mim?</summary><p>Sim, como referência. Nos coletivos a ANS não fixa teto, mas a operadora precisa justificar o reajuste. A calculadora compara o aumento com os índices dos planos individuais.</p></details></div>
-    <p style="margin-top:28px;font-size:14px;color:var(--muted);max-width:760px">Esta calculadora tem caráter informativo e educativo. O resultado é uma simulação com os dados informados e não substitui a análise do contrato e dos boletos por um advogado. Nenhum dado digitado é enviado ou armazenado.</p>
   </div>
 </section>
 <section class="final">
