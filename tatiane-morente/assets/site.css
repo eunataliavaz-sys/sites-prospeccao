@@ -989,3 +989,80 @@ p{max-width:68ch}
 /* Família: quadro do tamanho da pergunta, começando na altura do título */
 .dec-quadro{min-height:0}
 @media(min-width:861px){.dec-quadro{margin-top:46px}}
+
+/* v24/12 e: fotos com mais distância, quadros alinhados ao texto e cards mais baixos */
+.so-mob{display:none}
+.hb-bg img{object-position:var(--pos,50% 50%)}
+/* cards: o texto começa logo abaixo do título, ao lado do ícone */
+.grid:is(.n3,.n4,.n5,.n6) .card{padding:17px 20px 16px;column-gap:14px}
+.grid:is(.n3,.n4,.n5,.n6) .card p{margin-top:4px;font-size:15px;line-height:1.45}
+.grid:is(.n3,.n4,.n5,.n6) .card .ic{width:40px;height:40px;border-radius:10px}
+.grid:is(.n3,.n4,.n5,.n6) .card .lnk{margin-top:8px}
+@media(min-width:601px){
+  .grid:is(.n3,.n4,.n5,.n6) .card{grid-template-rows:auto auto 1fr}
+  .grid:is(.n3,.n4,.n5,.n6) .card .ic{grid-row:1/span 3;align-self:start}
+  .grid:is(.n3,.n4,.n5,.n6) .card h3{margin-top:7px}
+}
+@media(max-width:600px){.grid:is(.n3,.n4,.n5,.n6){gap:14px}.grid:is(.n3,.n4,.n5,.n6) .card{padding:16px 18px}.grid:is(.n3,.n4,.n5,.n6) .card p{margin-top:9px}}
+/* respiro entre seções um pouco menor, acompanhando os cards */
+.s{padding-top:clamp(38px,3.9vw,52px);padding-bottom:clamp(38px,3.9vw,52px)}
+.s.has-dv{padding-bottom:clamp(78px,7.4vw,98px)}
+.hero-banner+section{padding-top:clamp(78px,6.8vw,94px)}
+.head{margin-bottom:28px}
+/* vídeo da entrevista: menor e centralizado com o texto */
+.tz-media{padding:0}
+@media(min-width:901px){
+  .tz-media{width:min(350px,100%)}
+  .vid-teaser{width:236px}
+  .vid-player{width:222px}
+  .tz-entrevista{gap:10px}
+}
+@media(min-width:861px){
+  /* Jornada: lista de marcar mais compacta */
+  .chk-lista{gap:10px}
+  .chk-item{padding:12px 18px;gap:14px;align-items:center}
+  .chk-caixa{width:26px;height:26px}
+  .chk-txt strong{font-size:19.5px}
+  .chk-txt small{margin-top:2px;font-size:14px;line-height:1.4}
+  /* Inventário: quadro do prazo */
+  .pz-quadro{padding:22px 26px;gap:7px}
+  .pz-anel{width:142px;height:142px;margin-bottom:2px}
+  .pz-num{font-size:44px}.pz.vencido .pz-num{font-size:36px}
+  .pz-titulo{font-size:23px;max-width:none}.pz-txt{font-size:15px}
+}
+/* Como funciona: foto num quadro só, sem ampliar para a altura da seção inteira */
+@media(min-width:901px){
+  .s-themis::before{width:48%;height:min(100%,48vw);top:0;bottom:auto;opacity:.4;background-position:50% 50%}
+}
+@media(max-width:900px){
+  .s-themis::before{height:min(108vw,560px);bottom:auto;opacity:.62;background-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 55%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 55%,transparent)}
+  .s-fotobg:not(.s-themis)::before{height:min(108vw,560px)}
+}
+@media(max-width:860px){
+  .so-mob{display:inline}
+  /* aberturas das páginas internas: foto inteira no alto, texto logo abaixo */
+  .hb-bg::after{background:linear-gradient(180deg,oklch(29% .035 185 / .5) 0,oklch(29% .035 185 / .22) 130px,oklch(29% .035 185 / .3) 220px,oklch(29% .035 185 / .75) 330px,transparent 380px)}
+  .hb-bg img{position:absolute;top:0;left:0;height:auto;aspect-ratio:1.22;object-position:var(--posm,50% 50%);margin-top:44px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 62%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 62%,transparent)}
+  .hero-banner{padding-top:264px;padding-bottom:76px}
+  /* inicial: vidro transparente sobre a foto e menos espaço no fim */
+  .hero-full{padding-bottom:78px}
+  .hero-full .hero-tag{top:calc(max(64vh,420px) - 164px);width:max-content;max-width:calc(100% - 44px);padding:10px 16px;background:oklch(100% 0 0 / .08);border-color:oklch(100% 0 0 / .34);-webkit-backdrop-filter:blur(7px) brightness(.82);backdrop-filter:blur(7px) brightness(.82);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .25),0 14px 30px -18px rgba(0,0,0,.5);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+}
+/* calculadora: gráfico perto do texto no celular */
+@media(max-width:700px){#indices .head{margin-bottom:8px}#indices .cols{height:165px;margin-top:0;padding-top:0}}
+/* inicial, calculadora: gráfico da altura do texto */
+@media(min-width:901px){.calc .bars{padding:18px 24px 14px}.calc .bars>p{margin-bottom:10px}.calc .bars .bar{margin:3px 0}}
+@media(min-width:901px){
+  .vid-teaser{width:220px}.vid-player{width:188px}
+  .calc .bars{margin-top:40px;padding-top:16px}.calc .bars .bar{margin:1px 0}
+  #como-funciona:not(.tl-zz) .tl{margin-top:41px;gap:12px}
+  #contato .map{margin-top:41px}
+}
+/* Como funciona: símbolo menor (mais distante), com as quatro bordas se desfazendo no verde */
+.s-themis::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 72%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 74%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 72%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 74%,transparent)!important;-webkit-mask-composite:source-in;mask-composite:intersect}
+@media(min-width:901px){.s-themis::before{left:3%;width:41%;height:min(calc(100% - 40px),41vw);top:30px}}
+@media(max-width:900px){.s-themis::before{left:9%;width:82%;height:82vw;top:26px}#indices .cols{margin-top:-20px}}
+@media(min-width:901px){.vid-teaser .vid-selo{font-size:10px;letter-spacing:.04em;white-space:nowrap;left:12px;top:12px;padding:5px 9px}}
+@media(max-width:860px){.hero-banner .crumbs{text-shadow:0 1px 8px oklch(29% .035 185),0 0 3px oklch(29% .035 185)}}
+@media(min-width:861px){.pz-quadro{align-self:start;margin-top:41px}}
+@media(min-width:861px){.pz{align-items:start}.pz-quadro{padding:18px 24px}.pz-anel{width:124px;height:124px}.pz-num{font-size:40px}.pz.vencido .pz-num{font-size:32px}.pz-uni{font-size:12px}.pz-txt{max-width:56ch;font-size:14.5px}}
