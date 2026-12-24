@@ -21,15 +21,15 @@
     return '<a class="btn" href="' + url + '" target="_blank" rel="noopener">' + WA_SVG + 'Quero que a Dra. Tatiane analise meu caso</a><p class="hint2" style="text-align:center">Se o link não abrir, chame no (47) 99694-8383.</p>';
   }
 
-  $('mes').innerHTML = MESES.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (i == 2 ? ' selected' : '') + '>' + m[0].toUpperCase() + m.slice(1) + '</option>'; }).join('');
-  var ys = ''; for (var y = CY; y >= 1995; y--) ys += '<option value="' + y + '"' + (y == 2018 ? ' selected' : '') + '>' + y + '</option>'; $('ano').innerHTML = ys;
+  $('mes').innerHTML = '<option value="">Escolha o mês</option>' + MESES.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m[0].toUpperCase() + m.slice(1) + '</option>'; }).join('');
+  var ys = '<option value="">Escolha o ano</option>'; for (var y = CY; y >= 1995; y--) ys += '<option value="' + y + '">' + y + '</option>'; $('ano').innerHTML = ys;
 
   // gráfico dos índices
   var mx = Math.max.apply(null, anos.map(function (k) { return ANS[k]; })), mn = Math.min(0, Math.min.apply(null, anos.map(function (k) { return ANS[k]; })));
   $('cols').innerHTML = anos.map(function (k) { var v = ANS[k], h = Math.abs(v) / (mx - mn) * 100; return '<div class="' + (v < 0 ? 'neg' : '') + (k == lastCycle ? ' cur' : '') + '" style="height:' + Math.max(h, 1.5) + '%" title="' + k + '/' + (k + 1) + ': ' + pct(v) + '"><span>' + String(v).replace('.', ',') + '</span></div>'; }).join('');
   $('yrs').innerHTML = anos.map(function (k) { return '<span>' + String(k).slice(2) + '</span>'; }).join('');
 
-  var tab = function (a) { $('tA').setAttribute('aria-selected', a); $('tF').setAttribute('aria-selected', !a); $('fA').hidden = !a; $('fF').hidden = a; a ? calcA() : calcF(); };
+  var tab = function (a) { $('tA').setAttribute('aria-selected', a); $('tF').setAttribute('aria-selected', !a); $('fA').hidden = !a; $('fF').hidden = a; };
   $('tA').onclick = function () { tab(true); }; $('tF').onclick = function () { tab(false); };
   $('fx').onchange = function () { $('fxBox').hidden = $('fx').value !== '1'; };
   $('okA').onchange = function () { $('goA').disabled = !$('okA').checked; };
@@ -37,12 +37,45 @@
 
   var TIPO = { ind: 'individual ou familiar', ade: 'coletivo por adesão', pme: 'coletivo empresarial com até 29 vidas', emp: 'coletivo empresarial com 30 vidas ou mais' };
 
-  function calcA(e) {
-    e && e.preventDefault();
+  var REFAZER = '<button class="refazer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Refazer o cálculo</button>';
+
+  // Etapas: dados -> "Calculando" (logo se completando) -> resultado; "Refazer" volta com os dados preenchidos
+  var cx = $('simular'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, ocupado = false;
+  function aoTopo() {
+    var t = cx.getBoundingClientRect().top;
+    if (t < 80 || innerWidth < 861) cx.scrollIntoView({ block: 'start', behavior: calmo ? 'auto' : 'smooth' });
+  }
+  function calcular(fn) {
+    return function (e) {
+      e.preventDefault();
+      if (ocupado) return;
+      ocupado = true;
+      if (document.activeElement) document.activeElement.blur(); // fecha o teclado do celular
+      $('calcTxt').textContent = 'Calculando…';
+      cx.classList.add('calculando');
+      aoTopo();
+      setTimeout(function () {
+        fn();
+        $('dados').hidden = true; $('res').hidden = false;
+        cx.classList.remove('calculando'); $('calcTxt').textContent = '';
+        var h = $('res').querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+        ocupado = false;
+      }, calmo ? 400 : 1300);
+    };
+  }
+  $('res').addEventListener('click', function (e) {
+    if (!e.target.closest('.refazer')) return;
+    $('res').hidden = true; $('dados').hidden = false;
+    aoTopo();
+    $($('fA').hidden ? 'tF' : 'tA').focus({ preventScroll: true });
+  });
+  // data de início no futuro: aviso no próprio campo
+  var confData = function () { var y = +$('ano').value, m = +$('mes').value; $('mes').setCustomValidity(y === CY && m > CM ? 'A data de início não pode estar no futuro.' : ''); };
+  $('mes').addEventListener('change', confData); $('ano').addEventListener('change', confData);
+
+  function calcA() {
     var t = $('tipo').value, m = +$('mes').value, y = +$('ano').value, vi = +$('vi').value, va = +$('va').value, fxp = $('fx').value === '1' ? (+$('fxp').value || 0) : 0;
     var R = $('res');
-    if (!(vi > 0 && va > 0)) { R.innerHTML = '<h2>Preencha os dois valores</h2><p>Informe a mensalidade do início e a atual para comparar.</p>'; return; }
-    if (y > CY || (y == CY && m > CM)) { R.innerHTML = '<h2>Confira a data de início</h2><p>A data de início não pode estar no futuro.</p>'; return; }
     var rows = [], f = 1;
     for (var yy = y + 1; yy < CY || (yy == CY && m <= CM); yy++) { var c = cycleOf(yy, m), v = ANS[c]; if (v === undefined) continue; f *= 1 + v / 100; rows.push({ d: MESES[m - 1] + '/' + yy, c: c, v: v, acc: (f - 1) * 100 }); }
     var n = rows.length;
@@ -74,7 +107,7 @@
       '<div class="cbars"><div class="cbar op"><b><span>Você paga hoje</span><span>' + brl(va) + '</span></b><i style="width:' + (va / mxv * 100) + '%"></i></div>' +
       '<div class="cbar"><b><span>Pelos índices da ANS' + (fxp ? ' + faixa etária' : '') + '</span><span>' + brl(ref) + '</span></b><i style="width:' + (ref / mxv * 100) + '%"></i></div></div>' +
       '<div class="big"><div><strong>' + brl(Math.max(dif, 0)) + '</strong><small>a mais por mês</small></div><div><strong>' + pct(opTot) + '</strong><small>aumento total cobrado</small></div><div><strong>' + pct(ansTot) + '</strong><small>aumento pelo parâmetro ANS</small></div></div>' +
-      waLink(msg) +
+      waLink(msg) + REFAZER +
       '<details class="exp"><summary>Entenda o resultado</summary>' +
       (dif > 0 && est > 0 ? '<p>Estimativa do que pode ter sido pago a mais nos últimos 3 anos: <b>' + brl(est) + '</b>, sem correção e juros. É um cálculo aproximado: o valor exato sai dos boletos, mês a mês.</p>' : '') +
       '<ul><li>' + notes + '</li>' +
@@ -86,8 +119,7 @@
       '</tbody></table></div></details>';
   }
 
-  function calcF(e) {
-    e && e.preventDefault();
+  function calcF() {
     var t = $('ftipo').value, per = $('fper').value, id = +$('fid').value, p = +$('fpc').value, an = +$('fanos').value, cl = $('fcl').value;
     var R = $('res'), bad = [], mid = [], info = [];
     if (an >= 10 && id >= 60) bad.push('<b>Reajuste vedado.</b> A lei proíbe o reajuste por idade para quem tem 60 anos ou mais e está no plano há mais de 10 anos (Lei 9.656/1998, art. 15, parágrafo único).');
@@ -104,8 +136,7 @@
     R.innerHTML = '<span class="verdict ' + V[0] + '">' + V[1] + '</span><h2>' + V[2] + '</h2>' +
       '<div class="big"><div><strong>' + pct(p) + '</strong><small>percentual aplicado</small></div><div><strong>' + id + ' anos</strong><small>idade no reajuste</small></div><div><strong>' + an + ' anos</strong><small>de plano</small></div></div>' +
       '<ul>' + bad.concat(mid, info).map(function (x) { return '<li>' + x + '</li>'; }).join('') + (lvl === 'ok' && !info.length ? '<li>Com os dados informados, não apareceu nenhum dos sinais mais comuns de irregularidade. A análise do contrato ainda pode revelar outros pontos.</li>' : '') + '</ul>' +
-      waLink(msg);
+      waLink(msg) + REFAZER;
   }
-  $('fA').addEventListener('submit', calcA); $('fF').addEventListener('submit', calcF);
-  calcA();
+  $('fA').addEventListener('submit', calcular(calcA)); $('fF').addEventListener('submit', calcular(calcF));
 })();
