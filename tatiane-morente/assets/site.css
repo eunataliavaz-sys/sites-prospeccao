@@ -930,3 +930,17 @@ p{max-width:68ch}
 .grid.n5 .card h3,.grid.n6 .card h3{font-size:21px;line-height:1.2;margin:4px 0 6px}
 .grid.n5 .card p,.grid.n6 .card p{font-size:15px;line-height:1.5}
 .grid.n5 .card .lnk,.grid.n6 .card .lnk{margin-top:10px}
+
+/* v24/12 respiro entre seções: ~170px no computador e ~125px no celular (antes 235-290 / 156-190) */
+.dv{height:clamp(44px,6vw,80px)}
+.s{padding:clamp(42px,4.4vw,60px) 0}
+.s.has-dv{padding-bottom:clamp(84px,8.2vw,112px)}
+.about-c{padding-top:clamp(36px,3.6vw,48px);padding-bottom:clamp(42px,4.4vw,60px)}
+.about-c.has-dv{padding-bottom:clamp(84px,8.2vw,112px)}
+.final{padding:clamp(100px,9.6vw,136px) 0 clamp(60px,6vw,80px)}
+.tl-zz .side{margin-bottom:clamp(32px,3.4vw,44px)}
+.hero-banner{padding-bottom:80px}
+.hero-banner+section{padding-top:clamp(84px,7.4vw,104px)}
+@media(max-width:860px){.hero-banner{padding:172px 0 84px}}
+/* título centralizado não encosta na placa da logo a partir de 1100px: pode subir */
+@media(min-width:1100px){.hero-banner{padding-top:112px}.calc-hero.hero{padding-top:118px}}
