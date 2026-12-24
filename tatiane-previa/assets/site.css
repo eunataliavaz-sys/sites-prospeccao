@@ -1105,3 +1105,15 @@ p{max-width:68ch}
   .hero-full .hero-txt{margin-top:clamp(-130px,-15.5svh,-96px)}
 }
 @media(max-width:560px){.hero-full .k{color:#f3d596;text-shadow:0 0 3px oklch(24% .035 185),0 0 10px oklch(24% .035 185),0 1px 18px oklch(24% .035 185)}}
+/* aviso de cookies: discreto, aceitar e recusar com o mesmo peso */
+.ck{position:fixed;left:20px;bottom:20px;z-index:54;width:min(430px,calc(100% - 40px));background:var(--night);color:var(--bg);border:1px solid color-mix(in oklch,var(--gold) 45%,transparent);border-radius:6px;padding:16px 18px;box-shadow:0 20px 44px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(16px);transition:opacity .35s,transform .4s var(--ease)}
+.ck[hidden]{display:none}.ck.on{opacity:1;transform:none}
+.ck p{font-size:14px;line-height:1.5;margin:0}.ck a{color:#f3d596;text-underline-offset:3px}
+.ck-b{display:flex;gap:10px;margin-top:12px}
+.ck-b button{flex:1;min-height:44px;border-radius:3px;font:600 14.5px/1 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--gold);background:none;color:var(--bg);transition:background .25s,color .25s}
+.ck-b button:hover{background:var(--gold);color:var(--night)}
+.ck-b button:focus-visible,.ft-priv button:focus-visible{outline:2px solid #f3d596;outline-offset:3px}
+.ft-priv{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ft-priv button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.ft-priv button:hover{color:var(--gold)}
+@media(max-width:860px){.ck{left:12px;bottom:12px;width:calc(100% - 24px);padding:14px 16px}.wa-f{transition:bottom .35s var(--ease)}.ck-on .wa-f{bottom:164px}}
+@media(prefers-reduced-motion:reduce){.ck{transition:none}}
