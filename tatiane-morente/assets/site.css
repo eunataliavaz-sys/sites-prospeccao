@@ -1066,3 +1066,12 @@ p{max-width:68ch}
 @media(max-width:860px){.hero-banner .crumbs{text-shadow:0 1px 8px oklch(29% .035 185),0 0 3px oklch(29% .035 185)}}
 @media(min-width:861px){.pz-quadro{align-self:start;margin-top:41px}}
 @media(min-width:861px){.pz{align-items:start}.pz-quadro{padding:18px 24px}.pz-anel{width:124px;height:124px}.pz-num{font-size:40px}.pz.vencido .pz-num{font-size:32px}.pz-uni{font-size:12px}.pz-txt{max-width:56ch;font-size:14.5px}}
+/* v24/12 f */
+/* ampolas sobre a borda do vídeo */
+@media(min-width:901px){.tz-media{width:min(306px,100%)}.tz-media .tz-frascos-2{width:136px}}
+/* estátua da justiça: acompanha a altura da seção no computador */
+@media(min-width:901px){.s-themis[style*="themis"]::before{left:0;width:56%;height:calc(100% - 80px);top:20px;background-position:56% 50%}}
+/* Como funciona no celular: imagem maior e mais para baixo */
+@media(max-width:900px){.s-themis::before{left:0;width:100%;height:118vw;top:84px}.s-fotobg:not(.s-themis)::before{height:min(132vw,680px)}}
+/* card de vidro: mais alto, borda quase invisível */
+@media(max-width:860px){.hero-full .hero-tag{top:calc(max(64vh,420px) - 184px);border:.5px solid oklch(100% 0 0 / .2);box-shadow:0 14px 30px -20px rgba(0,0,0,.45)}}
