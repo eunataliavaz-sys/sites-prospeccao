@@ -18,7 +18,7 @@
     if (o === 'perfil') msg += ' (Encontrei seu site no Google.)';
     if (o === 'organico') msg += ' (Encontrei seu site pesquisando no Google.)';
     var url = window.tmWA ? window.tmWA(msg) : 'https://wa.me/5547996948383?text=' + encodeURIComponent(msg);
-    return '<a class="btn" href="' + url + '" target="_blank" rel="noopener">' + WA_SVG + 'Quero que a Dra. Tatiane analise meu caso</a><p class="hint2" style="text-align:center">Se o link não abrir, chame no (47) 99694-8383.</p>';
+    return '<div class="r-acao"><a class="btn" href="' + url + '" target="_blank" rel="noopener">' + WA_SVG + 'Quero que a Dra. Tatiane analise meu caso</a>' + REFAZER + '</div><p class="hint2" style="text-align:center">Se o link não abrir, chame no (47) 99694-8383.</p>';
   }
 
   $('mes').innerHTML = '<option value="">Escolha o mês</option>' + MESES.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m[0].toUpperCase() + m.slice(1) + '</option>'; }).join('');
@@ -69,12 +69,31 @@
     aoTopo();
     $($('fA').hidden ? 'tF' : 'tA').focus({ preventScroll: true });
   });
+  // Valores: a pessoa digita só os números e a máscara põe ponto e vírgula (231000 -> 2.310,00)
+  function num(id) { return parseFloat($(id).value.replace(/\./g, '').replace(',', '.')) || 0; }
+  ['vi', 'va'].forEach(function (id) {
+    var c = $(id);
+    c.addEventListener('input', function () {
+      var d = c.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 8);
+      c.value = d ? (d / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+      c.setSelectionRange(c.value.length, c.value.length);
+    });
+  });
+  // Percentuais: só números e uma vírgula (o ponto vira vírgula)
+  ['fpc', 'fxp'].forEach(function (id) {
+    var c = $(id);
+    c.addEventListener('input', function () {
+      var v = c.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d{0,4})\d*/, '$1').replace(/^(\d*,\d{0,2}).*$/, '$1');
+      if (v !== c.value) c.value = v;
+      if (id === 'fpc') c.setCustomValidity(v && !num(id) ? 'Informe um percentual maior que zero.' : '');
+    });
+  });
   // data de início no futuro: aviso no próprio campo
   var confData = function () { var y = +$('ano').value, m = +$('mes').value; $('mes').setCustomValidity(y === CY && m > CM ? 'A data de início não pode estar no futuro.' : ''); };
   $('mes').addEventListener('change', confData); $('ano').addEventListener('change', confData);
 
   function calcA() {
-    var t = $('tipo').value, m = +$('mes').value, y = +$('ano').value, vi = +$('vi').value, va = +$('va').value, fxp = $('fx').value === '1' ? (+$('fxp').value || 0) : 0;
+    var t = $('tipo').value, m = +$('mes').value, y = +$('ano').value, vi = num('vi'), va = num('va'), fxp = $('fx').value === '1' ? num('fxp') : 0;
     var R = $('res');
     var rows = [], f = 1;
     for (var yy = y + 1; yy < CY || (yy == CY && m <= CM); yy++) { var c = cycleOf(yy, m), v = ANS[c]; if (v === undefined) continue; f *= 1 + v / 100; rows.push({ d: MESES[m - 1] + '/' + yy, c: c, v: v, acc: (f - 1) * 100 }); }
@@ -104,11 +123,11 @@
     var msg = 'Olá, Dra. Tatiane! Fiz a simulação de reajuste no site. Plano ' + TIPO[t] + ', início em ' + MESES[m - 1] + '/' + y + ', mensalidade inicial ' + brl(vi) + ' e atual ' + brl(va) + '. Pelos índices da ANS seria ' + brl(ref) + ' (diferença de ' + brl(dif) + ' por mês). Gostaria de uma análise do meu caso.';
     R.innerHTML = '<span class="verdict ' + cls + '">' + ver + '</span>' +
       '<h2>' + head + '</h2>' +
-      '<div class="cbars"><div class="cbar op"><b><span>Você paga hoje</span><span>' + brl(va) + '</span></b><i style="width:' + (va / mxv * 100) + '%"></i></div>' +
+      '<div class="r-num"><div class="cbars"><div class="cbar op"><b><span>Você paga hoje</span><span>' + brl(va) + '</span></b><i style="width:' + (va / mxv * 100) + '%"></i></div>' +
       '<div class="cbar"><b><span>Pelos índices da ANS' + (fxp ? ' + faixa etária' : '') + '</span><span>' + brl(ref) + '</span></b><i style="width:' + (ref / mxv * 100) + '%"></i></div></div>' +
-      '<div class="big"><div><strong>' + brl(Math.max(dif, 0)) + '</strong><small>a mais por mês</small></div><div><strong>' + pct(opTot) + '</strong><small>aumento total cobrado</small></div><div><strong>' + pct(ansTot) + '</strong><small>aumento pelo parâmetro ANS</small></div></div>' +
-      waLink(msg) + REFAZER +
-      '<details class="exp"><summary>Entenda o resultado</summary>' +
+      '<div class="big"><div><strong>' + brl(Math.max(dif, 0)) + '</strong><small>a mais por mês</small></div><div><strong>' + pct(opTot) + '</strong><small>aumento total cobrado</small></div><div><strong>' + pct(ansTot) + '</strong><small>aumento pelo parâmetro ANS</small></div></div></div>' +
+      waLink(msg) +
+      '<div class="r-det"><details class="exp"><summary>Entenda o resultado</summary>' +
       (dif > 0 && est > 0 ? '<p>Estimativa do que pode ter sido pago a mais nos últimos 3 anos: <b>' + brl(est) + '</b>, sem correção e juros. É um cálculo aproximado: o valor exato sai dos boletos, mês a mês.</p>' : '') +
       '<ul><li>' + notes + '</li>' +
       (y < 1999 ? '<li>Contratos anteriores a 1999 e não adaptados seguem regras próprias. O índice da ANS serve aqui como referência, não como teto automático.</li>' : '') +
@@ -116,11 +135,11 @@
       '<li>Aumentos por inclusão de dependentes ou troca de produto não entram neste cálculo.</li></ul></details>' +
       '<details><summary>Ver os ' + n + ' reajustes considerados</summary><div class="scroll"><table><thead><tr><th>Aniversário</th><th>Índice ANS</th><th>Acumulado</th></tr></thead><tbody>' +
       (rows.map(function (r) { return '<tr><td>' + r.d + '</td><td>' + pct(r.v) + '</td><td>' + pct(r.acc) + '</td></tr>'; }).join('') || '<tr><td colspan="3">O contrato ainda não completou um ano.</td></tr>') +
-      '</tbody></table></div></details>';
+      '</tbody></table></div></details></div>';
   }
 
   function calcF() {
-    var t = $('ftipo').value, per = $('fper').value, id = +$('fid').value, p = +$('fpc').value, an = +$('fanos').value, cl = $('fcl').value;
+    var t = $('ftipo').value, per = $('fper').value, id = +$('fid').value, p = num('fpc'), an = +$('fanos').value, cl = $('fcl').value;
     var R = $('res'), bad = [], mid = [], info = [];
     if (an >= 10 && id >= 60) bad.push('<b>Reajuste vedado.</b> A lei proíbe o reajuste por idade para quem tem 60 anos ou mais e está no plano há mais de 10 anos (Lei 9.656/1998, art. 15, parágrafo único).');
     if (per === '04' && id >= 60) bad.push('<b>Reajuste depois dos 59 anos.</b> Nos contratos assinados a partir de 2004, a última faixa começa aos 59 anos, e o Estatuto da Pessoa Idosa proíbe cobrar valores diferentes em razão da idade a partir dos 60.');
@@ -136,7 +155,7 @@
     R.innerHTML = '<span class="verdict ' + V[0] + '">' + V[1] + '</span><h2>' + V[2] + '</h2>' +
       '<div class="big"><div><strong>' + pct(p) + '</strong><small>percentual aplicado</small></div><div><strong>' + id + ' anos</strong><small>idade no reajuste</small></div><div><strong>' + an + ' anos</strong><small>de plano</small></div></div>' +
       '<ul>' + bad.concat(mid, info).map(function (x) { return '<li>' + x + '</li>'; }).join('') + (lvl === 'ok' && !info.length ? '<li>Com os dados informados, não apareceu nenhum dos sinais mais comuns de irregularidade. A análise do contrato ainda pode revelar outros pontos.</li>' : '') + '</ul>' +
-      waLink(msg) + REFAZER;
+      waLink(msg);
   }
   $('fA').addEventListener('submit', calcular(calcA)); $('fF').addEventListener('submit', calcular(calcF));
 })();
