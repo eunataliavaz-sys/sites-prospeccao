@@ -951,3 +951,41 @@ p{max-width:68ch}
 @media(max-width:860px){.hero-banner{padding:172px 0 84px}}
 /* título centralizado não encosta na placa da logo a partir de 1100px: pode subir */
 @media(min-width:1100px){.hero-banner{padding-top:112px}.calc-hero.hero{padding-top:118px}}
+
+/* v24/12 d: ajustes pedidos no celular e no computador */
+/* selo abaixo do botão */
+.trust em{font-style:normal}.trust b{font-weight:inherit}
+@media(max-width:860px){
+  .trust em b{display:block;height:0;overflow:hidden}
+  .hero-banner .trust>span{display:block;text-align:center}
+  .hero-banner .trust>span svg{display:inline-block;vertical-align:-3px;margin-right:8px}
+  .hero-full .trust>span{align-items:flex-start}.hero-full .trust>span svg{margin-top:4px}
+  /* card "Você fala direto" sobre a foto, abaixo do rosto */
+  .hero-full .hero-tag{position:absolute;top:calc(max(64vh,420px) - 184px);right:22px;bottom:auto;margin:0;max-width:196px;padding:10px 14px}
+  .hero-full .hero-tag strong{font-size:16.5px}
+}
+/* cards: título na mesma linha do ícone */
+.grid:is(.n3,.n4,.n5,.n6) .card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-content:start;padding:22px}
+.grid:is(.n3,.n4,.n5,.n6) .card .ic{grid-row:1;width:44px;height:44px;border-radius:12px;margin:0;align-self:center}
+.grid:is(.n3,.n4,.n5,.n6) .card .ic svg{width:22px;height:22px}
+.grid:is(.n3,.n4,.n5,.n6) .card h3{align-self:center;margin:0;font-size:21px;line-height:1.2}
+.grid:is(.n3,.n4,.n5,.n6) .card p{grid-column:2;margin-top:6px;font-size:15.5px;line-height:1.5}
+.grid:is(.n3,.n4,.n5,.n6) .card .lnk{grid-column:2;justify-self:start}
+.grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.grid.n4{grid-template-columns:minmax(0,1fr)}.grid:is(.n3,.n4,.n5,.n6) .card :is(p,.lnk){grid-column:1/-1}.grid:is(.n3,.n4,.n5,.n6) .card p{margin-top:12px}}
+/* PAD: bolinha ativa e o anel dela cabem inteiros na trilha do celular */
+@media(max-width:860px){.fs-trilha{padding-top:18px}.fs-linha{top:45px}}
+/* Jornada: no celular, marcar primeiro; contagem e botão vêm depois da lista */
+@media(max-width:860px){
+  .chk{grid-template-columns:92px minmax(0,1fr);gap:0 18px;align-items:center}
+  .chk-lado{display:contents}
+  .chk-lado>*,.chk-lista{grid-column:1/-1}
+  .chk-lista{order:1;margin-top:24px}
+  .chk .chk-anel{order:2;grid-column:1;width:92px;height:92px;margin:24px 0 0}
+  .chk .chk-msg{order:2;grid-column:2;margin-top:24px;min-height:0}
+  .chk .chk-wa{order:3;margin-top:22px;justify-content:center}
+  .chk-num b{font-size:30px}.chk-num{font-size:12.5px}
+}
+/* Família: quadro do tamanho da pergunta, começando na altura do título */
+.dec-quadro{min-height:0}
+@media(min-width:861px){.dec-quadro{margin-top:46px}}
