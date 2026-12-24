@@ -1098,3 +1098,10 @@ p{max-width:68ch}
   .hero-full .k,.hero-full h1{text-shadow:0 1px 12px oklch(29% .035 185 / .75)}
 }
 @media(min-width:561px) and (max-width:860px){.hero-full .hero-photo{height:480px}.hero-full .hero-photo img{object-position:50% 42%!important}}
+/* v24/12 i: inicial no celular: mais foto, desaparecendo por trás do título */
+@media(max-width:560px){
+  .hero-full .hero-photo{height:clamp(360px,59svh,470px)}
+  .hero-full .hero-photo img{object-position:50% 96%!important;-webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.88) 66%,rgba(0,0,0,.62) 75%,rgba(0,0,0,.36) 84%,rgba(0,0,0,.14) 93%,transparent);mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.88) 66%,rgba(0,0,0,.62) 75%,rgba(0,0,0,.36) 84%,rgba(0,0,0,.14) 93%,transparent)}
+  .hero-full .hero-txt{margin-top:clamp(-130px,-15.5svh,-96px)}
+}
+@media(max-width:560px){.hero-full .k{color:#f3d596;text-shadow:0 0 3px oklch(24% .035 185),0 0 10px oklch(24% .035 185),0 1px 18px oklch(24% .035 185)}}
