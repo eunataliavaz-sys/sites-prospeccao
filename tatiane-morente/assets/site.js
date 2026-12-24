@@ -315,7 +315,9 @@
       nos.forEach(function (b, k) { b.classList.toggle('feita', k < i); });
       linha.style.setProperty('--p', i / (nos.length - 1));
       waMsg(bt, 'Olá, Dra. Tatiane! Estou com um procedimento disciplinar na fase de ' + nos[i].querySelector('.fs-t').textContent + ' e gostaria de orientação.');
-      if (innerWidth < 861) nos[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduz ? 'auto' : 'smooth' });
+      // rola só a trilha, na horizontal (scrollIntoView fazia a página pular para cá ao abrir no celular)
+      var tr = nos[i].parentNode;
+      if (innerWidth < 861) tr.scrollTo({ left: nos[i].offsetLeft - (tr.clientWidth - nos[i].offsetWidth) / 2, behavior: reduz ? 'auto' : 'smooth' });
     }
     abas(nos, vai);
     vai(0);
