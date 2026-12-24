@@ -112,8 +112,8 @@
       setTimeout(function () { doc.classList.remove('intro-on', 'intro-go'); var it = document.querySelector('.intro'); if (it) it.remove(); }, 1300);
     };
     var t0 = performance.now();
-    var pronto = function () { setTimeout(abrir, Math.max(0, 1300 - (performance.now() - t0))); };
-    /* v23/12: abertura mais curta (1,3 s) e qualquer toque, clique, tecla ou rolagem pula direto para o site */
+    var pronto = function () { setTimeout(abrir, Math.max(0, 1500 - (performance.now() - t0))); };
+    /* v23/12: abertura mais curta (1,5 s: a moldura fecha a volta em 1,36 s) e qualquer toque, clique, tecla ou rolagem pula direto para o site */
     var pular = function () { if (doc.classList.contains('intro-on') && !doc.classList.contains('intro-go')) abrir(); };
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, pular, { once: true, passive: true }); });
     if (document.readyState === 'complete') pronto(); else addEventListener('load', pronto);
